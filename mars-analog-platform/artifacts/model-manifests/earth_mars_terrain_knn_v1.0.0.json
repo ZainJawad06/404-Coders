@@ -1,0 +1,46 @@
+{
+  "model_id": "earth_mars_terrain_knn",
+  "version": "v1.0.0",
+  "name": "Earth–Mars Terrain KNN",
+  "status": "active",
+  "type": "retrieval",
+  "description": "K-Nearest Neighbours terrain analog retrieval engine. Computes 10 scale-invariant geomorphometric features across 3 Gaussian smoothing scales (σ=1, 2, 4) and ranks Earth query patches against a leave-one-region-out Mars baseline corpus.",
+  "features": [
+    "relief",
+    "elev_std",
+    "roughness",
+    "slope_p50",
+    "slope_p90",
+    "slope_p99",
+    "curvature_std",
+    "glcm_contrast",
+    "glcm_homogeneity",
+    "glcm_energy"
+  ],
+  "feature_dimension": 10,
+  "scales": [1, 2, 4],
+  "k": 5,
+  "distance_metric": "euclidean",
+  "normalization": "z_score",
+  "earth_dataset": "SRTM v3.0",
+  "mars_dataset": "MOLA MEGDR v2",
+  "created_at": "2024-01-15T00:00:00Z",
+  "score_field": "aggregate_similarity_percentile",
+  "score_range": [0, 100],
+  "score_note": "Similarity percentile — not a probability, accuracy, or habitability/suitability claim.",
+  "capability_status": {
+    "analog_retrieval": "implemented",
+    "earth_dem_upload": "implemented",
+    "pairwise_mode": "experimental",
+    "cnn_crater_detection": "planned",
+    "thermal_inertia": "planned",
+    "illumination": "planned",
+    "composite_suitability": "planned"
+  },
+  "geospatial": {
+    "earth_crs": "EPSG:4326",
+    "mars_crs": "IAU2000:49900",
+    "patch_size_px": 128,
+    "stride_px": 64
+  }
+}

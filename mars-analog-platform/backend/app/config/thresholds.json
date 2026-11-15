@@ -1,0 +1,40 @@
+{
+  "agreement_thresholds": {
+    "close": {
+      "max_abs_diff": 0.5,
+      "label": "Close",
+      "description": "Normalized difference < 0.5 standard deviations. The terrain characteristic is closely matched."
+    },
+    "moderate": {
+      "min_abs_diff": 0.5,
+      "max_abs_diff": 1.5,
+      "label": "Moderate",
+      "description": "Normalized difference between 0.5 and 1.5 standard deviations. Comparable character with noticeable variance."
+    },
+    "different": {
+      "min_abs_diff": 1.5,
+      "label": "Different",
+      "description": "Normalized difference > 1.5 standard deviations. Pronounced structural or textural divergence."
+    }
+  },
+  "scale_descriptions": {
+    "1": {
+      "sigma": 1,
+      "name": "Fine Scale (σ=1)",
+      "smoothing_radius_m": "~463 m",
+      "description": "Captures local micro-topography, sharp slope breaks, small dunes, gullies, and crater rim edges."
+    },
+    "2": {
+      "sigma": 2,
+      "name": "Intermediate Scale (σ=2)",
+      "smoothing_radius_m": "~926 m",
+      "description": "Balances local texture with mesoscale landforms such as yardang ridges, crater floor swells, and valley floors."
+    },
+    "4": {
+      "sigma": 4,
+      "name": "Broad Scale (σ=4)",
+      "smoothing_radius_m": "~1852 m",
+      "description": "Emphasizes macro-topography, regional elevation gradients, broad plateaus, and large basin slopes."
+    }
+  }
+}

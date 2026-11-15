@@ -1,0 +1,94 @@
+{
+  "features": {
+    "relief": {
+      "key": "relief",
+      "plain_name": "Elevation Range (Relief)",
+      "meaning": "How far the highest point rises above the lowest point in this patch.",
+      "high_description": "High relief indicates steep cliffs, deep canyons, or prominent mountain peaks.",
+      "low_description": "Low relief indicates flat plains, dry lake beds, or smooth lava flows.",
+      "analogy": "Like comparing the height difference between the peak of a mountain and the valley floor.",
+      "unit": "meters"
+    },
+    "elev_std": {
+      "key": "elev_std",
+      "plain_name": "Elevation Variation (Std Dev)",
+      "meaning": "How widely elevation is scattered around the average level across the patch.",
+      "high_description": "Broadly undulating or broken terrain with high vertical variance.",
+      "low_description": "Uniform ground staying very close to one consistent altitude.",
+      "analogy": "Like a stormy sea with rolling waves of varying heights compared to calm waters.",
+      "unit": "meters"
+    },
+    "roughness": {
+      "key": "roughness",
+      "plain_name": "Local Surface Roughness",
+      "meaning": "How bumpy or jagged the surface is at immediate neighboring distances (residual variation after 4-neighbor averaging).",
+      "high_description": "Bouldery fields, broken talus, fractured bedrock, or jagged lava fields.",
+      "low_description": "Smooth, wind-swept sand or silt plains with minimal micro-irregularity.",
+      "analogy": "Like the tactile difference between coarse 40-grit sandpaper and smooth printer paper.",
+      "unit": "meters"
+    },
+    "slope_p50": {
+      "key": "slope_p50",
+      "plain_name": "Median Incline (Slope p50)",
+      "meaning": "The typical, median steepness of the terrain in degrees across the patch.",
+      "high_description": "Consistently tilted ground, sustained hillsides, or steep escarpment slopes.",
+      "low_description": "Nearly horizontal or gently rolling ground.",
+      "analogy": "The tilt of an average street or ramp you would walk up.",
+      "unit": "degrees"
+    },
+    "slope_p90": {
+      "key": "slope_p90",
+      "plain_name": "Steep Slopes (Slope p90)",
+      "meaning": "How steep the steeper 10% of the patch gets.",
+      "high_description": "Frequent steep gullies, dune faces, or crater walls.",
+      "low_description": "Even the steepest sections remain gentle and easy to traverse.",
+      "analogy": "The steepest ramp or embankment in a skate park.",
+      "unit": "degrees"
+    },
+    "slope_p99": {
+      "key": "slope_p99",
+      "plain_name": "Extreme Precipices (Slope p99)",
+      "meaning": "The maximum near-vertical tilt observed in the steepest 1% of the patch.",
+      "high_description": "Near-vertical cliff drops, crater rims, or canyon walls.",
+      "low_description": "Absence of any sharp drop-offs or vertical escarpments.",
+      "analogy": "The sheer drop at the edge of a cliff.",
+      "unit": "degrees"
+    },
+    "curvature_std": {
+      "key": "curvature_std",
+      "plain_name": "Curvature Spread (Laplacian)",
+      "meaning": "How sharply the ground bends between convex ridges and concave hollows.",
+      "high_description": "Intricately dissected terrain with dense gullies, sharp crests, and narrow troughs.",
+      "low_description": "Smoothly rolling hills or planar slopes that change direction very slowly.",
+      "analogy": "Like corrugated roofing with frequent alternating bends versus a gently curved dome.",
+      "unit": "1/meter"
+    },
+    "glcm_contrast": {
+      "key": "glcm_contrast",
+      "plain_name": "Texture Contrast (GLCM)",
+      "meaning": "The intensity difference between adjacent elevation bands in the Gray-Level Co-occurrence Matrix.",
+      "high_description": "Sharply contrasting bands of high and low ground right next to each other, such as zebra dunes.",
+      "low_description": "Gradual elevation transitions with little abrupt textural contrast.",
+      "analogy": "Like a high-contrast checkerboard versus a soft gradient.",
+      "unit": "dimensionless"
+    },
+    "glcm_homogeneity": {
+      "key": "glcm_homogeneity",
+      "plain_name": "Texture Uniformity (GLCM)",
+      "meaning": "How smoothly adjacent pixels share similar elevation values across the patch.",
+      "high_description": "Continuous, smooth terrain patches with very few sharp steps or edges.",
+      "low_description": "Patchy, choppy ground with frequent localized disruptions.",
+      "analogy": "Like a freshly ironed sheet versus a crumpled blanket.",
+      "unit": "dimensionless"
+    },
+    "glcm_energy": {
+      "key": "glcm_energy",
+      "plain_name": "Pattern Regularity (GLCM Energy)",
+      "meaning": "How repetitive and orderly the topographic pattern is across the patch.",
+      "high_description": "Highly periodic terrain, like uniform longitudinal sand dunes or parallel yardangs.",
+      "low_description": "Chaotic, random, or irregular topography with no repeating pattern.",
+      "analogy": "A repeating wallpaper pattern versus chaotic Jackson Pollock splatters.",
+      "unit": "dimensionless"
+    }
+  }
+}

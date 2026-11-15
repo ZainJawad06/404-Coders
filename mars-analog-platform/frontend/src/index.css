@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0C324A;
+  --color-mars-red: #C11720;
+  --color-earth-blue: #679CBC;
+  --color-cream: #FEF1D5;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+:root {
+  --navy: #0C324A;
+  --red: #C11720;
+  --blue: #679CBC;
+  --cream: #FEF1D5;
+}
+
+body {
+  background-color: #f9fafb;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #111827;
+}
+
+.font-data {
+  font-family: 'JetBrains Mono', monospace;
+}
+
