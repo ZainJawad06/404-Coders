@@ -11,14 +11,14 @@ export function CautionBox({
 }: CautionBoxProps) {
   return (
     <div
-      className={`rounded-[10px] border border-mars-red/40 bg-cream/60 p-4 text-xs text-navy flex items-start gap-3 ${className}`}
+      className={`border-2 border-[#0D0D0D] bg-[#FEF9C3] shadow-[3px_3px_0_#0D0D0D] p-4 text-xs text-[#0D0D0D] flex items-start gap-3 ${className}`}
     >
-      <AlertTriangle className="text-mars-red shrink-0 mt-0.5" size={16} />
-      <div className="leading-relaxed">
-        <span className="font-semibold text-mars-red mr-1.5 uppercase tracking-wide text-[11px]">
-          Caution:
+      <AlertTriangle className="text-[#854D0E] shrink-0 mt-0.5" size={16} />
+      <div className="leading-relaxed font-mono">
+        <span className="font-bold text-[#854D0E] mr-1.5 uppercase tracking-widest text-[10px]">
+          CAUTION:
         </span>
-        <span>{message}</span>
+        <span className="text-[#0D0D0D]">{message}</span>
       </div>
     </div>
   )

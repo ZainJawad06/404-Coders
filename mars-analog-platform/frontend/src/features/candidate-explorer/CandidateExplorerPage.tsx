@@ -45,7 +45,7 @@ export function CandidateExplorerPage() {
       <div className="flex items-center justify-between flex-wrap gap-4">
         <button
           onClick={() => navigate(`/results/${runId}`)}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-navy hover:text-mars-red transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#2563EB] hover:text-[#0D0D0D] transition-colors"
         >
           <ArrowLeft size={14} /> Back to Results Table
         </button>

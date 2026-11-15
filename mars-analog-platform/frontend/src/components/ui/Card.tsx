@@ -9,7 +9,7 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 export function Card({ children, className = '', style, ...props }: CardProps) {
   return (
     <div
-      className={`bg-white rounded-[10px] border border-gray-200 shadow-sm overflow-hidden ${className}`}
+      className={`bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] overflow-hidden ${className}`}
       style={style}
       {...props}
     >

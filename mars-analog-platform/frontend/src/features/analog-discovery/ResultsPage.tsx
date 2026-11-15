@@ -2,7 +2,6 @@ import { useState, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Loader2, Download, ArrowRight } from 'lucide-react';
 import PageHeader from '../../components/ui/PageHeader';
-import Card from '../../components/ui/Card';
 import StatusBadge from '../../components/ui/StatusBadge';
 import { useAnalysisResults } from '../../lib/api/hooks';
 
@@ -50,12 +49,12 @@ function formatLatLon(c: Candidate): string {
 }
 
 function ScoreBadge({ value }: { value: number }) {
-  let cls = 'bg-gray-100 text-gray-600';
-  if (value >= 80) cls = 'bg-green-100 text-green-700';
-  else if (value >= 60) cls = 'bg-amber-100 text-amber-700';
+  let cls = 'bg-[#EEEDE8] text-[#4B5563] border border-[#0D0D0D]';
+  if (value >= 80) cls = 'bg-[#DCFCE7] text-[#15803D] border border-[#0D0D0D]';
+  else if (value >= 60) cls = 'bg-[#FEF9C3] text-[#854D0E] border border-[#0D0D0D]';
 
   return (
-    <span className={`inline-block font-mono text-xs font-semibold px-2 py-0.5 rounded-full ${cls}`}>
+    <span className={`inline-block font-mono text-[10px] font-bold px-2 py-0.5 uppercase ${cls}`}>
       {value.toFixed(1)}
     </span>
   );
@@ -70,15 +69,10 @@ export function ResultsPage() {
 
   const { data: apiResults } = useAnalysisResults(effectiveRunId);
 
-  // Simulate initial data-load: start as 'loaded' for the mock; change to
-  // 'loading' | 'empty' | 'error' via the dev controls below.
   const [pageState, setPageState] = useState<PageState>('loaded');
-
-  // Filters
   const [regionFilter, setRegionFilter] = useState('All');
   const [scoreThreshold, setScoreThreshold] = useState(0);
 
-  // Map API candidates or fallback to mock
   const candidates: Candidate[] = useMemo(() => {
     if (apiResults && apiResults.length > 0) {
       return apiResults.map((c, idx) => ({
@@ -106,7 +100,6 @@ export function ResultsPage() {
     return ['All', ...Array.from(set)];
   }, [candidates]);
 
-  // Filtered candidates
   const filtered = useMemo(() => {
     return candidates.filter(c => {
       const regionMatch =
@@ -121,9 +114,9 @@ export function ResultsPage() {
   // ── Loading state ─────────────────────────────────────────────────────────
   if (pageState === 'loading') {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-16 flex flex-col items-center gap-4 text-gray-500">
-        <Loader2 className="animate-spin" size={36} />
-        <p className="text-sm">Loading results…</p>
+      <div className="max-w-5xl mx-auto px-4 py-16 flex flex-col items-center gap-4 text-[#0D0D0D]">
+        <Loader2 className="animate-spin text-[#2563EB]" size={36} />
+        <p className="text-sm font-mono uppercase tracking-widest font-bold">Loading results…</p>
       </div>
     );
   }
@@ -131,12 +124,12 @@ export function ResultsPage() {
   // ── Error state ───────────────────────────────────────────────────────────
   if (pageState === 'error') {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-16 text-center space-y-3">
-        <p className="text-lg font-semibold text-red-700">Failed to load results</p>
-        <p className="font-mono text-sm text-gray-400">ERR_RESULTS_404</p>
+      <div className="max-w-5xl mx-auto px-4 py-16 text-center space-y-3 font-mono">
+        <p className="text-lg font-bold text-[#B91C1C] uppercase tracking-wide">Failed to load results</p>
+        <p className="text-xs text-[#4B5563]">ERR_RESULTS_404</p>
         <button
           onClick={() => navigate('/analyze')}
-          className="mt-4 bg-navy text-white px-5 py-2 rounded-lg text-sm hover:bg-mars-red transition"
+          className="mt-4 bg-[#2563EB] text-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] px-5 py-2 text-xs font-bold uppercase tracking-widest hover:bg-[#1D4ED8] transition"
         >
           Back to Analyze
         </button>
@@ -149,86 +142,91 @@ export function ResultsPage() {
     return (
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
         <PageHeader eyebrow="ANALYSIS COMPLETE" title="Terrain Analog Ranking" />
-        <p className="text-sm text-gray-500 text-center py-16">
-          No candidates found — adjust filters
-        </p>
+        <div className="border-2 border-[#0D0D0D] bg-[#FFFFFF] shadow-[3px_3px_0_#0D0D0D] py-16 text-center">
+          <p className="text-sm font-mono text-[#4B5563] uppercase tracking-widest font-bold">
+            No candidates found — adjust filters
+          </p>
+        </div>
       </div>
     );
   }
 
   // ── Loaded state ──────────────────────────────────────────────────────────
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+    <div className="max-w-6xl mx-auto px-4 py-8 space-y-6 font-mono">
       <PageHeader eyebrow="ANALYSIS COMPLETE" title="Terrain Analog Ranking" />
 
-      {/* ── Dev state switcher (remove in production) ───────────────────── */}
+      {/* ── Dev state switcher ─────────────────────────────────────────── */}
       <div className="flex gap-2 text-xs">
         {(['loaded', 'loading', 'empty', 'error'] as PageState[]).map(s => (
           <button
             key={s}
             onClick={() => setPageState(s)}
-            className={`px-2 py-1 rounded border ${pageState === s ? 'bg-navy text-white border-navy' : 'border-gray-300 text-gray-500 hover:border-gray-400'}`}
+            className={`px-2 py-1 border-2 text-[9px] uppercase tracking-widest font-bold transition-colors
+              ${pageState === s
+                ? 'bg-[#2563EB] text-[#FFFFFF] border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D]'
+                : 'border-[#0D0D0D] bg-[#FFFFFF] text-[#4B5563] hover:text-[#0D0D0D]'}`}
           >
             {s}
           </button>
         ))}
-        <span className="text-gray-400 italic ml-1 self-center">dev state switcher</span>
+        <span className="text-[#4B5563] italic ml-1 self-center text-[9px]">dev state switcher</span>
       </div>
 
       {/* ── Meta bar ─────────────────────────────────────────────────────── */}
-      <Card>
+      <div className="bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
         <div className="p-4 flex flex-wrap items-center gap-4">
           <div className="flex flex-col">
-            <span className="text-xs text-gray-400 uppercase tracking-wide">Run ID</span>
-            <span className="font-mono text-sm text-gray-800">{effectiveRunId}</span>
+            <span className="text-[9px] text-[#4B5563] uppercase tracking-widest font-bold">Run ID</span>
+            <span className="text-xs text-[#0D0D0D] font-bold">{effectiveRunId}</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-xs text-gray-400 uppercase tracking-wide">Model</span>
-            <span className="font-mono text-sm text-gray-800">earth_mars_terrain_knn v1.0.0</span>
+            <span className="text-[9px] text-[#4B5563] uppercase tracking-widest font-bold">Model</span>
+            <span className="text-xs text-[#0D0D0D] font-bold">earth_mars_terrain_knn v1.0.0</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-xs text-gray-400 uppercase tracking-wide">Dataset</span>
-            <span className="font-mono text-sm text-gray-800">ASTER GDEM v3 + MOLA v2024.1</span>
+            <span className="text-[9px] text-[#4B5563] uppercase tracking-widest font-bold">Dataset</span>
+            <span className="text-xs text-[#0D0D0D] font-bold">ASTER GDEM v3 + MOLA v2024.1</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-xs text-gray-400 uppercase tracking-wide">Status</span>
+            <span className="text-[9px] text-[#4B5563] uppercase tracking-widest font-bold">Status</span>
             <StatusBadge status="complete" label="Complete" />
           </div>
 
           <div className="flex gap-2 ml-auto flex-wrap">
             <button
               onClick={() => navigate('/analyze')}
-              className="border border-navy text-navy px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-navy hover:text-white transition"
+              className="border-2 border-[#0D0D0D] bg-[#FFFFFF] text-[#0D0D0D] px-4 py-1.5 text-xs font-bold uppercase tracking-widest hover:bg-[#EEEDE8] transition-all"
             >
               Analyze another
             </button>
             <button
               onClick={() => window.open(`/api/v1/analyses/${effectiveRunId}/export?format=csv`, '_blank')}
-              className="flex items-center gap-1.5 bg-navy text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-mars-red transition"
+              className="flex items-center gap-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] px-4 py-1.5 text-xs font-bold uppercase tracking-widest transition-colors"
             >
-              <Download size={14} />
+              <Download size={13} />
               Export CSV
             </button>
             <button
               onClick={() => window.open(`/api/v1/analyses/${effectiveRunId}/export?format=geojson`, '_blank')}
-              className="flex items-center gap-1.5 bg-navy text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-mars-red transition"
+              className="flex items-center gap-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] px-4 py-1.5 text-xs font-bold uppercase tracking-widest transition-colors"
             >
-              <Download size={14} />
+              <Download size={13} />
               Export GeoJSON
             </button>
           </div>
         </div>
-      </Card>
+      </div>
 
       {/* ── Filters bar ──────────────────────────────────────────────────── */}
       <div className="flex flex-wrap gap-4 items-end">
         {/* Earth region */}
         <div className="flex flex-col gap-1">
-          <label className="text-xs text-gray-500 uppercase tracking-wide font-medium">Earth region</label>
+          <label className="text-[9px] text-[#4B5563] uppercase tracking-widest font-bold">Earth region</label>
           <select
             value={regionFilter}
             onChange={e => setRegionFilter(e.target.value)}
-            className="border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-navy/30"
+            className="bg-[#FFFFFF] border-2 border-[#0D0D0D] text-[#0D0D0D] font-mono text-xs px-3 py-2 font-bold focus:outline-none focus:border-[#2563EB]"
           >
             {allRegions.map(r => (
               <option key={r} value={r}>{r}</option>
@@ -238,8 +236,8 @@ export function ResultsPage() {
 
         {/* Score threshold */}
         <div className="flex flex-col gap-1 flex-1 min-w-48">
-          <label className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-            Score threshold: <span className="font-semibold text-gray-700">{scoreThreshold}</span>
+          <label className="text-[9px] text-[#4B5563] uppercase tracking-widest font-bold">
+            Score threshold: <span className="font-bold text-[#0D0D0D]">≥{scoreThreshold}</span>
           </label>
           <input
             type="range"
@@ -247,34 +245,34 @@ export function ResultsPage() {
             max={100}
             value={scoreThreshold}
             onChange={e => setScoreThreshold(Number(e.target.value))}
-            className="accent-navy w-full"
+            className="accent-[#2563EB] w-full"
           />
         </div>
 
         {/* Model version readonly */}
         <div className="flex flex-col gap-1">
-          <label className="text-xs text-gray-500 uppercase tracking-wide font-medium">Model version</label>
+          <label className="text-[9px] text-[#4B5563] uppercase tracking-widest font-bold">Model version</label>
           <input
             readOnly
             value="v1.0.0"
-            className="border border-gray-100 rounded-md px-3 py-2 text-sm text-gray-400 bg-gray-50 font-mono cursor-not-allowed"
+            className="bg-[#EEEDE8] border-2 border-[#0D0D0D] text-[#4B5563] text-xs px-3 py-2 cursor-not-allowed font-bold"
           />
         </div>
       </div>
 
       {/* ── Results table ─────────────────────────────────────────────────── */}
-      <div className="overflow-x-auto rounded-[10px] border border-gray-200 bg-white">
+      <div className="overflow-x-auto border-2 border-[#0D0D0D] bg-[#FFFFFF] shadow-[3px_3px_0_#0D0D0D]">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-gray-50 border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500">
-              <th className="px-4 py-3 font-semibold w-12">#</th>
-              <th className="px-4 py-3 font-semibold">Earth Region</th>
-              <th className="px-4 py-3 font-semibold">Lat / Lon</th>
-              <th className="px-4 py-3 font-semibold text-right">Agg. Similarity</th>
-              <th className="px-4 py-3 font-semibold text-right">σ=1</th>
-              <th className="px-4 py-3 font-semibold text-right">σ=2</th>
-              <th className="px-4 py-3 font-semibold text-right">σ=4</th>
-              <th className="px-4 py-3 font-semibold text-center">Action</th>
+            <tr className="bg-[#EEEDE8] border-b-2 border-[#0D0D0D] text-left text-[9px] uppercase tracking-widest font-bold text-[#0D0D0D]">
+              <th className="px-4 py-3 w-12">#</th>
+              <th className="px-4 py-3">Earth Region</th>
+              <th className="px-4 py-3">Lat / Lon</th>
+              <th className="px-4 py-3 text-right">Agg. Similarity</th>
+              <th className="px-4 py-3 text-right">σ=1</th>
+              <th className="px-4 py-3 text-right">σ=2</th>
+              <th className="px-4 py-3 text-right">σ=4</th>
+              <th className="px-4 py-3 text-center">Action</th>
             </tr>
           </thead>
           <tbody>
@@ -282,16 +280,16 @@ export function ResultsPage() {
               <tr
                 key={c.id}
                 onClick={() => navigate(`/results/${effectiveRunId}/candidates/${c.id}`)}
-                className={`border-b border-gray-100 cursor-pointer hover:bg-blue-50/40 transition-colors ${idx % 2 === 0 ? '' : 'bg-gray-50/30'}`}
+                className={`border-b border-[#EEEDE8] cursor-pointer hover:bg-[#EFF6FF] transition-colors ${idx % 2 === 0 ? 'bg-[#FFFFFF]' : 'bg-[#FAF9F6]'}`}
               >
                 {/* Rank */}
-                <td className="px-4 py-3 text-gray-400 font-mono">{c.rank}</td>
+                <td className="px-4 py-3 text-[#4B5563] text-xs font-bold">{c.rank}</td>
 
-                {/* Earth region – earth-blue */}
-                <td className="px-4 py-3 font-medium text-earth-blue">{c.earthRegion}</td>
+                {/* Earth region */}
+                <td className="px-4 py-3 font-bold text-xs text-[#0D0D0D]">{c.earthRegion}</td>
 
                 {/* Lat / Lon */}
-                <td className="px-4 py-3 font-mono text-gray-500 whitespace-nowrap">
+                <td className="px-4 py-3 text-[#4B5563] whitespace-nowrap text-xs">
                   {formatLatLon(c)}
                 </td>
 
@@ -308,8 +306,8 @@ export function ResultsPage() {
                 {/* Action */}
                 <td className="px-4 py-3 text-center">
                   <button
-                    onClick={e => { e.stopPropagation(); navigate(`/results/mock-run-001/candidates/${c.id}`); }}
-                    className="inline-flex items-center gap-1 text-navy hover:text-mars-red text-xs font-semibold transition-colors"
+                    onClick={e => { e.stopPropagation(); navigate(`/results/${effectiveRunId}/candidates/${c.id}`); }}
+                    className="inline-flex items-center gap-1 text-[#2563EB] hover:text-[#0D0D0D] text-xs font-bold uppercase tracking-wider transition-colors"
                   >
                     View <ArrowRight size={12} />
                   </button>
@@ -320,19 +318,18 @@ export function ResultsPage() {
         </table>
 
         {filtered.length === 0 && (
-          <div className="py-16 text-center text-sm text-gray-400">
+          <div className="py-16 text-center text-xs text-[#4B5563] uppercase tracking-widest font-bold">
             No candidates found — adjust filters
           </div>
         )}
       </div>
 
       {/* Row count */}
-      <p className="text-xs text-gray-400">
-        Showing {filtered.length} of {MOCK_CANDIDATES.length} candidates
+      <p className="text-[10px] text-[#4B5563] font-bold uppercase tracking-widest">
+        Showing {filtered.length} of {candidates.length} candidates
       </p>
     </div>
   );
 }
 
 export default ResultsPage;
-

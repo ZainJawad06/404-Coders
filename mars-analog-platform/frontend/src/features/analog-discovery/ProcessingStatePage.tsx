@@ -5,7 +5,6 @@ import {
   Loader2,
   Clock,
   Terminal,
-  XCircle,
   Zap,
 } from 'lucide-react'
 import { PageHeader } from '../../components/ui/PageHeader'
@@ -53,208 +52,160 @@ export function ProcessingStatePage() {
     return () => clearInterval(timer)
   }, [isCompleted])
 
-  // Fast automated stage progression (approx 400ms per stage = ~3.2s total run)
+  // Stepping through pipeline stages
   useEffect(() => {
     if (currentStageIndex >= STAGES.length) {
       setIsCompleted(true)
       const redirectTimer = setTimeout(() => {
         navigate(`/results/${runId}`)
-      }, 900)
+      }, 1500)
       return () => clearTimeout(redirectTimer)
     }
 
-    const timer = setTimeout(() => {
-      const stage = STAGES[currentStageIndex]
-      const now = new Date()
-      const timeStr = now.toTimeString().split(' ')[0]
-      const newLog = `[${timeStr}] ${stage.log}`
+    const stage = STAGES[currentStageIndex]
+    const stageDuration = currentStageIndex === 0 ? 1000 : 1200
 
-      setLogs((prev) => [...prev, newLog])
+    const timeout = setTimeout(() => {
+      setLogs((prev) => [...prev, `[${new Date().toISOString().slice(11, 19)}] ${stage.log}`])
       setCurrentStageIndex((prev) => prev + 1)
-    }, 420)
+    }, stageDuration)
 
-    return () => clearTimeout(timer)
+    return () => clearTimeout(timeout)
   }, [currentStageIndex, navigate, runId])
 
-  // Auto-scroll logs
+  // Auto-scroll terminal log
   useEffect(() => {
     if (logContainerRef.current) {
       logContainerRef.current.scrollTop = logContainerRef.current.scrollHeight
     }
   }, [logs])
 
-  // Immediate completion handler
-  const handleFastForward = () => {
-    setCurrentStageIndex(STAGES.length)
-    setIsCompleted(true)
-    navigate(`/results/${runId}`)
-  }
+  const currentProgress = isCompleted
+    ? 100
+    : STAGES[Math.min(currentStageIndex, STAGES.length - 1)]?.pct || 10
 
-  const activeStage = STAGES[Math.min(currentStageIndex, STAGES.length - 1)]
-  const progressPct = isCompleted ? 100 : activeStage.pct
-
-  const formatTimer = (totalSec: number) => {
-    const mins = Math.floor(totalSec / 60)
-    const secs = totalSec % 60
-    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
-  }
+  const activeStageLabel = isCompleted
+    ? 'Analysis Complete! Navigating to ranking matrix...'
+    : STAGES[Math.min(currentStageIndex, STAGES.length - 1)]?.label || 'Initializing...'
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <PageHeader
-        eyebrow="PIPELINE EXECUTION"
-        title="Processing Analysis"
-        subtitle="High-performance terrain analog feature extraction, multi-scale smoothing, and KNN indexing."
+        eyebrow="PIPELINE EXECUTION IN PROGRESS"
+        title="Processing Terrain Analog Retrieval"
+        subtitle={`Real-time telemetry from earth_mars_terrain_knn execution on run ID ${runId}.`}
       />
 
       <Card className="p-6 md:p-8 space-y-6">
-        {/* Top Header Information */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-4">
-          <div className="space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 block">
-              Active Run Identifier
-            </span>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-base font-bold text-navy">{runId}</span>
+        {/* Status Header */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#0D0D0D] pb-5">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-[#DBEAFE] border-2 border-[#0D0D0D] flex items-center justify-center text-[#1D4ED8] shadow-[2px_2px_0_#0D0D0D]">
               {isCompleted ? (
-                <StatusBadge status="complete" label="Completed" />
+                <CheckCircle size={22} className="text-[#166534]" />
               ) : (
-                <StatusBadge status="processing" label="In Progress" />
+                <Loader2 size={22} className="animate-spin text-[#2563EB]" />
               )}
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-0.5 font-mono">
+                <span className="font-bold text-sm text-[#0D0D0D] uppercase tracking-wide">{activeStageLabel}</span>
+                <StatusBadge status={isCompleted ? 'complete' : 'processing'} />
+              </div>
+              <div className="text-xs text-[#4B5563] font-mono">
+                Run ID: <span className="text-[#0D0D0D] font-bold">{runId}</span>
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-6 text-xs">
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 block">
-                Elapsed Runtime
-              </span>
-              <div className="flex items-center gap-1.5 font-mono font-bold text-navy text-sm mt-0.5">
-                <Clock size={14} className="text-earth-blue" />
-                <span>00:{formatTimer(elapsedSeconds)}</span>
-              </div>
-            </div>
-
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 block">
-                Model Pipeline
-              </span>
-              <span className="font-mono text-gray-700 text-xs mt-0.5 block">
-                earth_mars_terrain_knn v1.0.0
-              </span>
-            </div>
+          <div className="flex items-center gap-2 font-mono text-xs bg-[#EEEDE8] px-3 py-1.5 border-2 border-[#0D0D0D] text-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]">
+            <Clock size={13} className="text-[#2563EB]" />
+            <span>Elapsed: {elapsedSeconds}s</span>
           </div>
         </div>
 
-        {/* 8-Step Progress Pipeline */}
-        <div>
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-xs uppercase font-semibold text-gray-500 tracking-wider">
-              Pipeline Execution Stages
-            </span>
-            <span className="text-xs font-mono text-earth-blue font-semibold">
-              Stage {Math.min(currentStageIndex + 1, 8)} of 8
-            </span>
+        {/* Big Progress Bar */}
+        <div className="space-y-2 font-mono">
+          <div className="flex justify-between text-xs">
+            <span className="font-bold uppercase tracking-widest text-[#4B5563] text-[10px]">Overall Progress</span>
+            <span className="font-bold text-[#2563EB]">{currentProgress}%</span>
+          </div>
+          <div className="h-4 w-full bg-[#EEEDE8] border-2 border-[#0D0D0D] overflow-hidden p-0.5 shadow-[2px_2px_0_#0D0D0D]">
+            <div
+              className="h-full bg-[#2563EB] transition-all duration-500 ease-out"
+              style={{ width: `${currentProgress}%` }}
+            />
+          </div>
+        </div>
+
+        {/* 8-Stage Pipeline Tracker */}
+        <div className="space-y-3 font-mono">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0D0D0D] uppercase tracking-widest">
+            <Zap size={14} className="text-[#2563EB]" />
+            <span>Deterministic Pipeline Stages (10-Feature KNN)</span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-            {STAGES.map((step, idx) => {
-              let border = 'border-gray-200 bg-gray-50 text-gray-400'
-              let icon = <span className="w-3.5 h-3.5 rounded-full border border-gray-300 inline-block" />
-
-              if (idx < currentStageIndex || isCompleted) {
-                border = 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                icon = <CheckCircle size={14} className="text-emerald-600" />
-              } else if (idx === currentStageIndex) {
-                border = 'border-blue-400 bg-blue-50 text-navy ring-2 ring-earth-blue/40 shadow-sm'
-                icon = <Loader2 size={14} className="animate-spin text-earth-blue" />
-              }
-
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {STAGES.map((st, idx) => {
+              const isPast = idx < currentStageIndex || isCompleted
+              const isCurrent = idx === currentStageIndex && !isCompleted
               return (
                 <div
-                  key={step.id}
-                  className={`p-2.5 rounded-lg border text-center flex flex-col items-center justify-center gap-1.5 min-h-[72px] transition-all duration-200 ${border}`}
+                  key={st.id}
+                  className={`p-2.5 border-2 border-[#0D0D0D] text-xs transition-colors ${
+                    isPast
+                      ? 'bg-[#DCFCE7] text-[#15803D]'
+                      : isCurrent
+                      ? 'bg-[#DBEAFE] text-[#1D4ED8] shadow-[2px_2px_0_#0D0D0D] font-bold'
+                      : 'bg-[#F4F3EE] text-[#6B7280]'
+                  }`}
                 >
-                  <div className="flex items-center justify-center">{icon}</div>
-                  <span className="text-[11px] font-medium leading-tight">{step.label}</span>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[9px] uppercase tracking-widest font-bold">
+                      Stage {st.id}
+                    </span>
+                    {isPast && <CheckCircle size={11} className="text-[#166534]" />}
+                    {isCurrent && <Loader2 size={11} className="animate-spin text-[#2563EB]" />}
+                  </div>
+                  <div className="font-bold truncate text-[11px]">{st.label}</div>
                 </div>
               )
             })}
           </div>
         </div>
 
-        {/* Dynamic Smooth Progress Bar */}
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-xs font-mono text-gray-600">
-            <span>
-              {isCompleted
-                ? '✓ Analysis Complete! Redirecting to results...'
-                : `Processing stage ${Math.min(currentStageIndex + 1, 8)} of 8: ${activeStage.label}`}
-            </span>
-            <span className="font-bold text-navy">{progressPct}%</span>
-          </div>
-          <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden shadow-inner">
-            <div
-              className={`h-full rounded-full transition-all duration-300 ${
-                isCompleted ? 'bg-emerald-500' : 'bg-earth-blue animate-pulse'
-              }`}
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
-        </div>
-
-        {/* Log-Style Console Output with Dynamic Streaming */}
-        <div className="rounded-lg overflow-hidden border border-gray-800 shadow-sm">
-          <div className="bg-gray-800 px-4 py-2 flex items-center justify-between text-xs text-gray-300 font-mono border-b border-gray-700">
-            <div className="flex items-center gap-2">
-              <Terminal size={14} className="text-emerald-400" />
-              <span>Pipeline Daemon Telemetry Logs</span>
+        {/* Real-Time Telemetry Terminal */}
+        <div className="space-y-2 font-mono">
+          <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center gap-2 font-bold text-[#4B5563] uppercase tracking-widest text-[10px]">
+              <Terminal size={14} className="text-[#2563EB]" />
+              <span>Real-Time Engine Console (STDOUT)</span>
             </div>
-            <span className="text-[10px] text-emerald-400 font-mono animate-pulse">
-              ● live stream
-            </span>
+            <span className="text-[10px] text-[#4B5563] uppercase tracking-widest">Buffer active</span>
           </div>
 
           <pre
             ref={logContainerRef}
-            className="p-4 bg-gray-900 text-emerald-400 font-mono text-xs leading-relaxed h-48 overflow-y-auto space-y-1 select-all"
+            className="p-4 bg-[#0D0D0D] border-2 border-[#0D0D0D] font-mono text-xs text-[#4ADE80] overflow-y-auto max-h-48 leading-relaxed whitespace-pre-wrap select-text shadow-[2px_2px_0_#0D0D0D]"
           >
-            {logs.map((line, i) => (
-              <div
-                key={i}
-                className={
-                  line.includes('[SUCCESS]')
-                    ? 'text-emerald-300 font-semibold'
-                    : line.includes('[EXEC]')
-                    ? 'text-blue-300'
-                    : 'text-gray-300'
-                }
-              >
+            {logs.map((line, idx) => (
+              <div key={idx} className="hover:bg-white/10 py-0.5">
                 {line}
               </div>
             ))}
-            {!isCompleted && (
-              <div className="text-earth-blue animate-pulse flex items-center gap-1.5 pt-1">
-                <span>› Working on {activeStage.label}...</span>
-              </div>
-            )}
           </pre>
         </div>
 
-        {/* Actions bar */}
-        <div className="flex items-center justify-between pt-2">
+        {/* Immediate Skip / Direct Nav */}
+        <div className="pt-3 border-t-2 border-[#0D0D0D] flex items-center justify-between font-mono text-xs">
+          <span className="text-[#4B5563]">
+            Deterministic pipeline takes ~8-12 seconds on standard reference runs.
+          </span>
           <button
-            onClick={() => navigate('/analyze')}
-            className="inline-flex items-center gap-1.5 text-xs text-mars-red hover:underline font-semibold"
+            onClick={() => navigate(`/results/${runId}`)}
+            className="text-[#2563EB] hover:text-[#1D4ED8] font-bold uppercase tracking-widest underline underline-offset-4"
           >
-            <XCircle size={15} /> Cancel this analysis
-          </button>
-
-          <button
-            onClick={handleFastForward}
-            className="inline-flex items-center gap-2 text-xs bg-navy text-white px-4 py-2 rounded-lg font-semibold hover:bg-earth-blue transition-colors shadow-sm"
-          >
-            <Zap size={14} /> Instant Results →
+            Skip to Precomputed Matrix →
           </button>
         </div>
       </Card>

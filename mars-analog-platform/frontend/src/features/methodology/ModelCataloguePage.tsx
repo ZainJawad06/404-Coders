@@ -48,52 +48,42 @@ const PLANNED_MODELS = [
       'Time-series shadow cast simulation across diurnal cycles to correlate cold trap micro-environments and polar volatile preservation zones.',
     milestone: 'In design review',
   },
-  {
-    id: 'mdl_suitability_ensemble',
-    name: 'Composite Terrain Suitability Index',
-    version: 'v0.1.0-alpha',
-    status: 'planned',
-    inputModalities: 'Multi-modal Ensemble (DEM + Thermal + Spectral)',
-    description:
-      'Multi-objective ranking combining surface slope hazard, trafficability, and texture similarity into an integrated analog suitability score. Contains no habitability or life claims.',
-    milestone: 'Architecture specification',
-  },
 ]
 
 export function ModelCataloguePage() {
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
+    <div className="max-w-6xl mx-auto space-y-8 font-mono">
       <PageHeader
-        eyebrow="MODEL REGISTRY"
+        eyebrow="MODEL REGISTRY & REPRODUCIBILITY"
         title="Model Catalogue"
-        subtitle="Catalog of active retrieval architectures, feature extractors, and future multi-modal planetary analog pipelines."
+        subtitle="Versioned retrieval pipelines, machine learning feature schemas, and experimental pipeline milestones."
       />
 
-      {/* ACTIVE MODEL SECTION */}
+      {/* ACTIVE PRODUCTION MODEL SECTION */}
       <div>
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-navy flex items-center gap-2">
-            <CheckCircle2 size={16} className="text-emerald-600" /> Currently Deployed Architecture
+        <div className="flex items-center gap-2 mb-3">
+          <Cpu size={16} className="text-[#2563EB]" />
+          <h2 className="text-xs font-black uppercase tracking-widest text-[#0D0D0D]">
+            Active Retrieval Pipeline
           </h2>
-          <span className="text-xs text-gray-500 font-mono">Production Service Endpoint</span>
         </div>
 
-        <Card className="border-l-4 border-l-navy p-6 bg-white shadow-sm">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-gray-100 pb-4 mb-4">
+        <Card className="border-2 border-[#0D0D0D] bg-[#FFFFFF] p-6 shadow-[3px_3px_0_#0D0D0D]">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#0D0D0D] pb-4 mb-4">
             <div>
-              <div className="flex items-center gap-2.5 mb-1.5">
-                <span className="font-mono text-xl font-bold text-navy">
+              <div className="flex items-center gap-2.5 mb-1.5 flex-wrap">
+                <span className="text-xl font-bold text-[#0D0D0D]">
                   earth_mars_terrain_knn
                 </span>
-                <span className="font-mono text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700 font-semibold border">
+                <span className="text-xs px-2 py-0.5 bg-[#EEEDE8] text-[#0D0D0D] font-bold border border-[#0D0D0D]">
                   v1.0.0
                 </span>
                 <StatusBadge status="active" label="Active" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider bg-blue-50 text-navy border border-blue-200 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold uppercase tracking-widest bg-[#EFF6FF] text-[#2563EB] border border-[#0D0D0D] px-2 py-0.5">
                   Implemented
                 </span>
               </div>
-              <p className="text-xs text-gray-600 max-w-3xl leading-relaxed">
+              <p className="text-xs text-[#4B5563] max-w-3xl leading-relaxed">
                 K-Nearest Neighbours terrain analog retrieval engine. Computes 10 scale-invariant geomorphometric
                 and GLCM texture descriptors at 3 Gaussian smoothing scales (σ=1, 2, 4) and ranks Earth candidate
                 patches by similarity percentile against the leave-one-region-out Mars MOLA corpus.
@@ -102,60 +92,60 @@ export function ModelCataloguePage() {
 
             <Link
               to="/performance"
-              className="inline-flex items-center gap-1.5 bg-navy hover:bg-mars-red text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shrink-0"
+              className="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] text-xs font-black uppercase tracking-widest px-4 py-2 border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] transition-colors shrink-0"
             >
-              View Performance Telemetry <ArrowRight size={14} />
+              View Telemetry <ArrowRight size={14} />
             </Link>
           </div>
 
           {/* Model Specification Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs mb-5">
-            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-              <span className="text-[10px] uppercase font-semibold text-gray-400 block tracking-wider">
+            <div className="bg-[#EEEDE8] p-3 border-2 border-[#0D0D0D]">
+              <span className="text-[9px] uppercase font-bold text-[#4B5563] block tracking-widest">
                 Smoothing Scales (σ)
               </span>
-              <span className="font-mono font-bold text-navy text-sm mt-0.5 block">
+              <span className="font-bold text-[#0D0D0D] text-sm mt-0.5 block">
                 σ = 1, σ = 2, σ = 4
               </span>
             </div>
-            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-              <span className="text-[10px] uppercase font-semibold text-gray-400 block tracking-wider">
+            <div className="bg-[#EEEDE8] p-3 border-2 border-[#0D0D0D]">
+              <span className="text-[9px] uppercase font-bold text-[#4B5563] block tracking-widest">
                 Nearest Neighbors (K)
               </span>
-              <span className="font-mono font-bold text-navy text-sm mt-0.5 block">
+              <span className="font-bold text-[#0D0D0D] text-sm mt-0.5 block">
                 K = 5 Matches
               </span>
             </div>
-            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-              <span className="text-[10px] uppercase font-semibold text-gray-400 block tracking-wider">
+            <div className="bg-[#EEEDE8] p-3 border-2 border-[#0D0D0D]">
+              <span className="text-[9px] uppercase font-bold text-[#4B5563] block tracking-widest">
                 Reference Corpora
               </span>
-              <span className="font-mono text-gray-800 text-xs mt-0.5 block">
+              <span className="text-[#0D0D0D] text-xs font-bold mt-0.5 block">
                 SRTM v3.0 / MOLA MEGDR v2
               </span>
             </div>
-            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-              <span className="text-[10px] uppercase font-semibold text-gray-400 block tracking-wider">
-                Registry Release Date
+            <div className="bg-[#EEEDE8] p-3 border-2 border-[#0D0D0D]">
+              <span className="text-[9px] uppercase font-bold text-[#4B5563] block tracking-widest">
+                Release Date
               </span>
-              <span className="font-mono text-gray-800 text-xs mt-0.5 block">
-                2024-01-15 (v1.0.0 freeze)
+              <span className="text-[#0D0D0D] text-xs font-bold mt-0.5 block">
+                2024-01-15 (freeze)
               </span>
             </div>
           </div>
 
           {/* 10 Feature Chips */}
           <div>
-            <span className="text-xs uppercase font-semibold text-gray-500 tracking-wider block mb-2">
+            <span className="text-[10px] uppercase font-bold text-[#0D0D0D] tracking-widest block mb-2">
               Extracted Feature Vector (10 Dimensions):
             </span>
             <div className="flex flex-wrap gap-2">
               {ACTIVE_FEATURES.map((feat) => (
                 <span
                   key={feat}
-                  className="inline-flex items-center font-mono text-[11px] bg-slate-100 text-slate-800 px-2.5 py-1 rounded-md border border-slate-200"
+                  className="inline-flex items-center text-[10px] bg-[#EFF6FF] text-[#0D0D0D] font-bold px-2.5 py-1 border border-[#0D0D0D]"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-navy mr-1.5" />
+                  <span className="w-1.5 h-1.5 bg-[#2563EB] mr-1.5" />
                   {feat}
                 </span>
               ))}
@@ -164,75 +154,60 @@ export function ModelCataloguePage() {
         </Card>
       </div>
 
-      {/* PLANNED MODELS SECTION */}
+      {/* PLANNED & ROADMAP PIPELINES */}
       <div>
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-gray-600 flex items-center gap-2">
-            <Lock size={15} className="text-gray-400" /> Planned Multi-Modal Models
+        <div className="flex items-center gap-2 mb-3">
+          <Lock size={15} className="text-[#0D0D0D]" />
+          <h2 className="text-xs font-black uppercase tracking-widest text-[#0D0D0D]">
+            Pipeline Roadmap (Design Milestones)
           </h2>
-          <span className="text-xs text-gray-400">Roadmap targets — disabled in preview build</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {PLANNED_MODELS.map((m) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {PLANNED_MODELS.map((model) => (
             <Card
-              key={m.id}
-              className="p-5 border-gray-200 bg-white/70 opacity-75 hover:opacity-100 transition-opacity relative group"
+              key={model.id}
+              className="p-5 flex flex-col justify-between border-2 border-[#0D0D0D] bg-[#FFFFFF] shadow-[3px_3px_0_#0D0D0D]"
             >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-md bg-gray-100 flex items-center justify-center text-gray-500">
-                    <Cpu size={15} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-xs text-gray-900 group-hover:text-navy transition-colors">
-                      {m.name}
-                    </h3>
-                    <span className="font-mono text-[10px] text-gray-400">{m.version}</span>
-                  </div>
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-[10px] text-[#2563EB] font-bold uppercase tracking-widest">
+                    {model.id}
+                  </span>
+                  <StatusBadge status="planned" label="Planned" />
                 </div>
-                <StatusBadge status="planned" label="Planned" />
+                <h3 className="font-black text-sm text-[#0D0D0D] mb-1 uppercase tracking-wide">
+                  {model.name}
+                </h3>
+                <span className="text-[10px] text-[#4B5563] font-bold block mb-3 uppercase tracking-widest">
+                  Modalities: {model.inputModalities}
+                </span>
+                <p className="text-xs text-[#4B5563] leading-relaxed">
+                  {model.description}
+                </p>
               </div>
 
-              <p className="text-xs text-gray-600 mb-3 leading-relaxed">{m.description}</p>
-
-              <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px]">
-                <span className="text-gray-500 font-mono">Inputs: {m.inputModalities}</span>
-                <span className="text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[10px] font-medium">
-                  {m.milestone}
-                </span>
+              <div className="mt-5 pt-3 border-t-2 border-[#0D0D0D] flex items-center justify-between text-[10px]">
+                <span className="text-[#0D0D0D] font-bold uppercase tracking-widest">{model.milestone}</span>
+                <span className="text-[#4B5563] font-bold">{model.version}</span>
               </div>
             </Card>
           ))}
         </div>
       </div>
 
-      {/* STATUS BADGES LEGEND */}
-      <Card className="p-4 bg-cream/50 border border-cream">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-navy mb-2">
-          Model Release Lifecycle Badges
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div className="flex items-start gap-2">
-            <StatusBadge status="active" label="Active" />
-            <span className="text-gray-600 text-[11px]">
-              Validated for live inference, reproducible against baseline parity datasets.
-            </span>
-          </div>
-          <div className="flex items-start gap-2">
-            <StatusBadge status="experimental" label="Experimental" />
-            <span className="text-gray-600 text-[11px]">
-              Available under feature flag; subject to signature variations and parameter tuning.
-            </span>
-          </div>
-          <div className="flex items-start gap-2">
-            <StatusBadge status="planned" label="Planned" />
-            <span className="text-gray-600 text-[11px]">
-              Scheduled in architecture roadmap; specifications defined but runtime not deployed.
-            </span>
-          </div>
+      {/* Model Integrity Footer Card */}
+      <div className="p-4 bg-[#EEEDE8] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] flex items-start gap-3 text-xs text-[#0D0D0D]">
+        <CheckCircle2 size={16} className="text-[#2563EB] shrink-0 mt-0.5" />
+        <div>
+          <span className="font-black uppercase tracking-widest text-[10px] text-[#0D0D0D] mr-1 block mb-0.5">
+            Model Freezing &amp; Checksum Verification:
+          </span>
+          The operational model weights, PCA transformation matrices, and baseline distance distributions are locked
+          in <code className="text-[#2563EB] font-bold">analog_model.joblib</code> with SHA-256 integrity verification. All ranking queries run deterministically
+          without gradient updates or online retraining.
         </div>
-      </Card>
+      </div>
     </div>
   )
 }

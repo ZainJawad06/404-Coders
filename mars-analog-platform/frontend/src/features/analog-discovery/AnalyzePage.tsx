@@ -9,7 +9,6 @@ import {
   Info,
 } from 'lucide-react';
 import PageHeader from '../../components/ui/PageHeader';
-import Card from '../../components/ui/Card';
 import { apiClient } from '../../lib/api/client';
 
 // ─── Types ──────────────────────────────────────────────────────────────────
@@ -59,15 +58,19 @@ function formatCoord(lat: number, lon: number): string {
 
 function EarthSampleCard({ sample, onRun }: { sample: EarthSample; onRun: () => void }) {
   return (
-    <div className="rounded-[10px] border border-gray-200 overflow-hidden bg-white hover:shadow-md transition-shadow">
-      <div className="w-full h-16 rounded-t-lg bg-gradient-to-br from-[#3a7bd5] to-[#00d2d3]" />
+    <div
+      className="border-2 border-[#0D0D0D] bg-[#FFFFFF] shadow-[3px_3px_0_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] transition-transform overflow-hidden"
+    >
+      <div className="w-full h-12 bg-[#EFF6FF] border-b-2 border-[#0D0D0D] flex items-center px-3">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">Earth Candidate</span>
+      </div>
       <div className="p-3">
-        <p className="font-semibold text-sm text-gray-900">{sample.name}</p>
-        <p className="font-mono text-xs text-gray-500 mt-0.5">{formatCoord(sample.lat, sample.lon)}</p>
-        <p className="text-xs text-gray-400 mt-0.5">{sample.resolution}</p>
+        <p className="font-bold text-xs text-[#0D0D0D] font-mono uppercase tracking-wide">{sample.name}</p>
+        <p className="font-mono text-[10px] text-[#4B5563] mt-0.5">{formatCoord(sample.lat, sample.lon)}</p>
+        <p className="font-mono text-[10px] text-[#4B5563] mt-0.5">{sample.resolution}</p>
         <button
           onClick={onRun}
-          className="mt-2 text-xs text-earth-blue hover:underline font-medium"
+          className="mt-3 text-xs text-[#2563EB] hover:text-[#0D0D0D] font-bold font-mono uppercase tracking-widest inline-flex items-center gap-1"
         >
           Run analysis →
         </button>
@@ -78,15 +81,19 @@ function EarthSampleCard({ sample, onRun }: { sample: EarthSample; onRun: () => 
 
 function MarsSampleCard({ sample, onRun }: { sample: MarsSample; onRun: () => void }) {
   return (
-    <div className="rounded-[10px] border border-gray-200 overflow-hidden bg-white hover:shadow-md transition-shadow">
-      <div className="w-full h-16 rounded-t-lg bg-gradient-to-br from-[#C11720] to-[#ff8c42]" />
+    <div
+      className="border-2 border-[#0D0D0D] bg-[#FFFFFF] shadow-[3px_3px_0_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] transition-transform overflow-hidden"
+    >
+      <div className="w-full h-12 bg-[#EEEDE8] border-b-2 border-[#0D0D0D] flex items-center px-3">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0D0D0D]">Mars Reference</span>
+      </div>
       <div className="p-3">
-        <p className="font-semibold text-sm text-gray-900">{sample.name}</p>
-        <p className="font-mono text-xs text-gray-500 mt-0.5">{formatCoord(sample.lat, sample.lon)}</p>
-        <p className="text-xs text-gray-400 mt-0.5">{sample.resolution} · {sample.instrument}</p>
+        <p className="font-bold text-xs text-[#0D0D0D] font-mono uppercase tracking-wide">{sample.name}</p>
+        <p className="font-mono text-[10px] text-[#4B5563] mt-0.5">{formatCoord(sample.lat, sample.lon)}</p>
+        <p className="font-mono text-[10px] text-[#4B5563] mt-0.5">{sample.resolution} · {sample.instrument}</p>
         <button
           onClick={onRun}
-          className="mt-2 text-xs text-mars-red hover:underline font-medium"
+          className="mt-3 text-xs text-[#2563EB] hover:text-[#0D0D0D] font-bold font-mono uppercase tracking-widest inline-flex items-center gap-1"
         >
           Run analysis →
         </button>
@@ -95,11 +102,9 @@ function MarsSampleCard({ sample, onRun }: { sample: MarsSample; onRun: () => vo
   );
 }
 
-
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export function AnalyzePage() {
-
   const navigate = useNavigate();
 
   // File state
@@ -146,7 +151,7 @@ export function AnalyzePage() {
     setScales(prev => {
       const next = new Set(prev);
       if (next.has(s)) {
-        if (next.size === 1) return prev; // keep at least one
+        if (next.size === 1) return prev;
         next.delete(s);
       } else {
         next.add(s);
@@ -191,22 +196,20 @@ export function AnalyzePage() {
     }
   };
 
-  // ─────────────────────────────────────────────────────────────────────────
-
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
+    <div className="max-w-5xl mx-auto px-4 py-8 space-y-8 font-mono">
       <PageHeader eyebrow="NEW ANALYSIS" title="Find Mars analogs for an Earth terrain" />
 
       {/* ── Section C: Validation Banner ─────────────────────────────────── */}
       {showBanner && (
-        <div className="flex items-start gap-3 bg-amber-50 border border-amber-300 rounded-lg px-4 py-3">
-          <AlertTriangle className="text-amber-500 mt-0.5 shrink-0" size={18} />
-          <p className="text-sm text-amber-800 flex-1">
-            <span className="font-semibold">Input validation notice:</span> file has 3 bands — only 1-band (elevation) DEMs are supported.
+        <div className="flex items-start gap-3 bg-[#FEF9C3] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] px-4 py-3">
+          <AlertTriangle className="text-[#854D0E] mt-0.5 shrink-0" size={18} />
+          <p className="text-xs text-[#0D0D0D] flex-1 leading-relaxed">
+            <span className="font-bold text-[#854D0E] uppercase mr-1">Input validation notice:</span> file has 3 bands — only 1-band (elevation) DEMs are supported.
           </p>
           <button
             onClick={() => setShowBanner(false)}
-            className="text-amber-500 hover:text-amber-700 ml-2"
+            className="text-[#0D0D0D] hover:text-[#854D0E] ml-2 font-bold"
             aria-label="Dismiss"
           >
             <X size={16} />
@@ -216,18 +219,18 @@ export function AnalyzePage() {
 
       {/* ── Inline Error Alert ────────────────────────────────────────── */}
       {uploadError && (
-        <div className="flex items-start gap-3 bg-red-50 border border-red-300 rounded-lg p-4 text-xs shadow-sm">
-          <AlertTriangle className="text-mars-red mt-0.5 shrink-0" size={18} />
+        <div className="flex items-start gap-3 bg-[#FEE2E2] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#B91C1C] p-4 text-xs">
+          <AlertTriangle className="text-[#B91C1C] mt-0.5 shrink-0" size={18} />
           <div className="flex-1 space-y-1">
-            <p className="font-bold text-navy text-sm">Input Validation Error</p>
-            <p className="text-gray-800 leading-relaxed font-mono">{uploadError}</p>
-            <p className="text-gray-500 text-[11px] pt-1">
+            <p className="font-bold text-[#B91C1C] text-sm uppercase">Input Validation Error</p>
+            <p className="text-[#0D0D0D] leading-relaxed">{uploadError}</p>
+            <p className="text-[#4B5563] text-[11px] pt-1">
               Note: The pipeline requires a 1-channel Digital Elevation Model (DEM) with elevation values in meters, not optical RGB satellite imagery.
             </p>
           </div>
           <button
             onClick={() => setUploadError(null)}
-            className="text-gray-400 hover:text-gray-700 font-bold ml-2 text-sm"
+            className="text-[#0D0D0D] hover:text-[#B91C1C] font-bold ml-2 text-sm"
             aria-label="Dismiss error"
           >
             ✕
@@ -239,34 +242,34 @@ export function AnalyzePage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Drop zone */}
         <div className="md:col-span-2 space-y-2">
-          <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Earth DEM</h2>
+          <h2 className="text-[10px] font-bold text-[#2563EB] uppercase tracking-widest mb-2">Earth DEM</h2>
           <div
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            className={`flex flex-col items-center justify-center border-2 border-dashed rounded-xl min-h-48 p-8 transition-colors cursor-pointer
-              ${isDragging ? 'border-earth-blue bg-blue-50' : 'border-gray-300 bg-white hover:border-gray-400'}`}
+            className={`flex flex-col items-center justify-center border-2 border-dashed min-h-48 p-8 transition-colors cursor-pointer shadow-[3px_3px_0_#0D0D0D]
+              ${isDragging ? 'border-[#2563EB] bg-[#EFF6FF]' : 'border-[#0D0D0D] bg-[#FFFFFF] hover:bg-[#FAF9F6]'}`}
             onClick={() => !earthFile && earthFileInputRef.current?.click()}
           >
             {earthFile ? (
               <div className="flex flex-col items-center gap-2">
-                <CheckCircle className="text-green-500" size={40} />
-                <p className="font-medium text-gray-800 text-sm">{earthFile.name}</p>
+                <CheckCircle className="text-[#15803D]" size={40} />
+                <p className="font-mono text-sm text-[#0D0D0D] font-bold">{earthFile.name}</p>
                 <button
                   onClick={e => { e.stopPropagation(); setEarthFile(null); }}
-                  className="text-xs text-gray-400 hover:text-gray-600 underline"
+                  className="text-xs text-[#B91C1C] hover:underline font-bold"
                 >
                   Remove file
                 </button>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-3 text-center">
-                <CloudUpload className="text-gray-400" size={40} />
-                <p className="text-gray-500 text-sm">Drop an Earth DEM (GeoTIFF) here</p>
-                <span className="text-gray-400 text-xs">or</span>
+                <CloudUpload className="text-[#0D0D0D]" size={38} />
+                <p className="text-[#0D0D0D] text-sm font-bold">Drop an Earth DEM (GeoTIFF) here</p>
+                <span className="text-[#4B5563] text-xs">or</span>
                 <button
                   onClick={e => { e.stopPropagation(); earthFileInputRef.current?.click(); }}
-                  className="bg-navy text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition"
+                  className="bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] px-4 py-2 text-xs font-black uppercase tracking-widest border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] transition-colors"
                 >
                   Choose file
                 </button>
@@ -284,9 +287,9 @@ export function AnalyzePage() {
 
         {/* Accepted inputs panel */}
         <div>
-          <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-2">Accepted inputs</h2>
-          <Card>
-            <dl className="text-sm space-y-2 p-1">
+          <h2 className="text-[10px] font-bold text-[#2563EB] uppercase tracking-widest mb-2">Accepted inputs</h2>
+          <div className="bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] p-4">
+            <dl className="text-sm space-y-2.5">
               {[
                 ['Format', '.tif / .tiff'],
                 ['Content', 'Elevation raster / DEM'],
@@ -296,45 +299,45 @@ export function AnalyzePage() {
                 ['Max size', '500 MB'],
               ].map(([label, value]) => (
                 <div key={label} className="flex flex-col">
-                  <dt className="text-xs text-gray-400 uppercase tracking-wide">{label}</dt>
-                  <dd className="text-gray-700 font-medium">{value}</dd>
+                  <dt className="text-[#4B5563] text-[9px] uppercase tracking-widest font-bold">{label}</dt>
+                  <dd className="text-[#0D0D0D] font-mono text-xs font-bold">{value}</dd>
                 </div>
               ))}
             </dl>
-          </Card>
+          </div>
         </div>
       </div>
 
       {/* ── Section B: Mars DEM Drop Zone (disabled / experimental) ─────── */}
       <div>
         <div className="flex items-center gap-2 mb-2">
-          <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Mars DEM (optional)</h2>
-          <span className="text-xs bg-amber-100 text-amber-700 border border-amber-300 rounded px-2 py-0.5 font-semibold uppercase tracking-wide">
+          <h2 className="text-[10px] font-bold text-[#2563EB] uppercase tracking-widest">Mars DEM (optional)</h2>
+          <span className="text-[9px] bg-[#FEF9C3] text-[#854D0E] border border-[#0D0D0D] px-2 py-0.5 font-bold uppercase tracking-widest">
             Experimental
           </span>
         </div>
         <div
-          className="relative pointer-events-none opacity-50"
+          className="relative pointer-events-none opacity-60"
           title="Pairwise comparison mode is not yet enabled — toggle backend flag to activate"
         >
-          <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-xl min-h-28 p-6 bg-white">
-            <CloudUpload className="text-gray-400 mb-2" size={28} />
-            <p className="text-gray-500 text-sm">Drop a Mars DEM (GeoTIFF) here</p>
-            <p className="text-xs text-gray-400 mt-1">Pairwise comparison mode — coming soon</p>
+          <div className="flex flex-col items-center justify-center border-2 border-dashed border-[#0D0D0D] min-h-24 p-5 bg-[#EEEDE8]">
+            <CloudUpload className="text-[#4B5563] mb-1" size={24} />
+            <p className="text-[#0D0D0D] text-xs font-bold">Drop a Mars DEM (GeoTIFF) here</p>
+            <p className="text-[10px] text-[#4B5563] mt-0.5">Pairwise comparison mode — coming soon</p>
           </div>
         </div>
-        <p className="text-xs text-gray-400 mt-1 italic">
+        <p className="text-[11px] text-[#4B5563] mt-1 italic">
           Pairwise comparison mode is not yet enabled — toggle backend flag to activate.
         </p>
       </div>
 
       {/* ── Section D: Recommended Samples ───────────────────────────────── */}
       <div>
-        <h2 className="text-base font-semibold text-gray-800 mb-4">Recommended from dataset</h2>
+        <h2 className="text-xs font-black text-[#0D0D0D] uppercase tracking-widest mb-4">Recommended from dataset</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Earth samples */}
-          <div className="border-l-4 border-earth-blue pl-4 space-y-3">
-            <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Earth samples</h3>
+          <div className="border-l-4 border-[#2563EB] pl-4 space-y-3">
+            <h3 className="text-[10px] font-bold text-[#2563EB] uppercase tracking-widest">Earth samples</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {EARTH_SAMPLES.map(s => (
                 <EarthSampleCard key={s.id} sample={s} onRun={() => handleSampleRun(s.id)} />
@@ -343,8 +346,8 @@ export function AnalyzePage() {
           </div>
 
           {/* Mars samples */}
-          <div className="border-l-4 border-mars-red pl-4 space-y-3">
-            <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Mars samples</h3>
+          <div className="border-l-4 border-[#0D0D0D] pl-4 space-y-3">
+            <h3 className="text-[10px] font-bold text-[#0D0D0D] uppercase tracking-widest">Mars samples</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {MARS_SAMPLES.map(s => (
                 <MarsSampleCard key={s.id} sample={s} onRun={() => handleSampleRun('earth_arctic')} />
@@ -355,13 +358,13 @@ export function AnalyzePage() {
       </div>
 
       {/* ── Section E: Run Controls ───────────────────────────────────────── */}
-      <Card>
-        <div className="p-4 space-y-5">
-          <h2 className="text-base font-semibold text-gray-800">Run configuration</h2>
+      <div className="bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
+        <div className="p-5 space-y-5">
+          <h2 className="text-[10px] font-bold text-[#2563EB] uppercase tracking-widest border-b-2 border-[#0D0D0D] pb-2">Run configuration</h2>
 
           {/* Scales */}
           <div>
-            <label className="text-sm font-medium text-gray-700 block mb-2">Analysis scales (σ)</label>
+            <label className="text-xs font-bold text-[#0D0D0D] uppercase tracking-widest block mb-2">Analysis scales (σ)</label>
             <div className="flex gap-4">
               {ANALYSIS_SCALES.map(s => (
                 <label key={s} className="flex items-center gap-2 cursor-pointer select-none">
@@ -369,9 +372,9 @@ export function AnalyzePage() {
                     type="checkbox"
                     checked={scales.has(s)}
                     onChange={() => toggleScale(s)}
-                    className="w-4 h-4 accent-navy rounded"
+                    className="w-4 h-4 accent-[#2563EB]"
                   />
-                  <span className="text-sm text-gray-700">σ={s}</span>
+                  <span className="text-xs font-bold text-[#0D0D0D]">σ={s}</span>
                 </label>
               ))}
             </div>
@@ -379,25 +382,25 @@ export function AnalyzePage() {
 
           {/* K */}
           <div>
-            <label className="text-sm font-medium text-gray-700 block mb-1">
-              K <span className="text-gray-400 text-xs font-normal">(nearest neighbors)</span>
+            <label className="text-xs font-bold text-[#0D0D0D] uppercase tracking-widest block mb-1">
+              K <span className="text-[#4B5563] text-xs font-normal">(nearest neighbors)</span>
             </label>
             <div className="flex items-center gap-3">
               <input
                 type="text"
                 readOnly
                 value="5"
-                className="w-16 text-center bg-gray-100 border border-gray-200 rounded-md px-2 py-1.5 text-sm text-gray-500 font-mono cursor-not-allowed"
+                className="w-16 text-center bg-[#EEEDE8] border-2 border-[#0D0D0D] text-[#0D0D0D] font-mono text-sm px-2 py-1.5 cursor-not-allowed font-bold"
               />
-              <span className="text-xs text-gray-400 italic">Fixed — not configurable</span>
+              <span className="text-xs text-[#4B5563] italic">Fixed — not configurable</span>
             </div>
           </div>
 
           {/* Model version */}
           <div>
-            <label className="text-sm font-medium text-gray-700 block mb-1">Model version</label>
+            <label className="text-xs font-bold text-[#0D0D0D] uppercase tracking-widest block mb-1">Model version</label>
             <select
-              className="w-full md:w-80 border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-navy/30"
+              className="w-full md:w-80 bg-[#FFFFFF] border-2 border-[#0D0D0D] text-[#0D0D0D] font-mono text-xs px-3 py-2 focus:outline-none focus:border-[#2563EB] font-bold"
               defaultValue="v1.0.0"
             >
               <option value="v1.0.0">earth_mars_terrain_knn v1.0.0 (Active)</option>
@@ -408,8 +411,10 @@ export function AnalyzePage() {
           <button
             onClick={handleRun}
             disabled={isRunning}
-            className={`w-full md:w-auto flex items-center justify-center gap-2 px-8 py-3 rounded-lg text-white font-semibold text-sm transition-colors
-              ${isRunning ? 'bg-navy/60 cursor-not-allowed' : 'bg-navy hover:bg-mars-red'}`}
+            className={`w-full md:w-auto flex items-center justify-center gap-2 font-black text-xs uppercase tracking-widest px-8 py-3.5 border-2 border-[#0D0D0D] transition-colors
+              ${isRunning
+                ? 'bg-[#EEEDE8] text-[#4B5563] cursor-not-allowed'
+                : 'bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] shadow-[3px_3px_0_#0D0D0D]'}`}
           >
             {isRunning ? (
               <>
@@ -421,13 +426,13 @@ export function AnalyzePage() {
             )}
           </button>
         </div>
-      </Card>
+      </div>
 
       {/* ── Section F: Coverage notice ────────────────────────────────────── */}
-      <div className="flex items-start gap-2 bg-cream rounded-lg px-4 py-3">
-        <Info className="text-navy shrink-0 mt-0.5" size={16} />
-        <p className="text-sm text-navy">
-          Current analysis covers <strong>2 Earth study regions</strong> and <strong>6 sampled Mars regions</strong>.
+      <div className="flex items-start gap-2 bg-[#EEEDE8] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] px-4 py-3">
+        <Info className="text-[#2563EB] shrink-0 mt-0.5" size={16} />
+        <p className="text-xs text-[#0D0D0D]">
+          Current analysis covers <strong className="font-black text-[#0D0D0D]">2 Earth study regions</strong> and <strong className="font-black text-[#0D0D0D]">6 sampled Mars regions</strong>.
         </p>
       </div>
     </div>
@@ -435,4 +440,3 @@ export function AnalyzePage() {
 }
 
 export default AnalyzePage;
-

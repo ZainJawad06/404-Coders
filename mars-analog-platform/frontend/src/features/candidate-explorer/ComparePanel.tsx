@@ -32,9 +32,7 @@ import {
 import Card from '../../components/ui/Card'
 import type { CandidateResult, NeighbourMatch } from '../../lib/api/types'
 
-const NAVY = '#0C324A'
-const MARS_RED = '#C11720'
-const EARTH_BLUE = '#679CBC'
+const ACCENT = '#2563EB'
 
 interface ComparePanelProps {
   candidate: CandidateResult
@@ -128,7 +126,7 @@ export function ComparePanel({
 
   // Baseline histogram data
   const baselineHistogram = useMemo(() => {
-    const bins = [
+    return [
       { range: '0.20-0.30', count: 180 },
       { range: '0.30-0.40', count: 540 },
       { range: '0.40-0.50', count: 1120 },
@@ -138,7 +136,6 @@ export function ComparePanel({
       { range: '0.80-0.90', count: 64 },
       { range: '0.90-1.00', count: 20 },
     ]
-    return bins
   }, [])
 
   // Plain English explanation narrative
@@ -146,31 +143,43 @@ export function ComparePanel({
     narrative: `This Earth patch (${candidate.earth_region}) is most similar to ${selectedMatch.mars_region.replace('_', ' ').toUpperCase()} in Elevation Range, Local Roughness, and Median Incline. They differ most in Texture Contrast and Texture Uniformity. At the fine scale (σ=1, ~463 m) the match is close (${candidate.scale_scores['1'] ?? candidate.scale_scores['sigma_1'] ?? 65.5}%ile); at the broad scale (σ=4, ~1850 m) the match is moderate (${candidate.scale_scores['4'] ?? candidate.scale_scores['sigma_4'] ?? 37.2}%ile). Its aggregate similarity percentile is ${candidate.aggregate_similarity_percentile.toFixed(1)}%, meaning it is closer to this Mars region than ${candidate.aggregate_similarity_percentile.toFixed(1)}% of the Mars reference comparisons.`,
   }
 
+  const tooltipStyle = {
+    contentStyle: {
+      background: '#FFFFFF',
+      border: '2px solid #0D0D0D',
+      borderRadius: 0,
+      color: '#0D0D0D',
+      fontFamily: 'monospace',
+      fontSize: 11,
+      boxShadow: '2px 2px 0 #0D0D0D',
+    },
+  }
+
   const handleExport = (format: 'csv' | 'geojson') => {
     window.open(`/api/v1/analyses/${runId}/export?format=${format}`, '_blank')
   }
 
   return (
-    <div className="space-y-6 pt-4 text-gray-800">
+    <div className="space-y-6 pt-4 text-[#0D0D0D] font-mono">
       {/* ── 1. Top Header ─────────────────────────────────────────── */}
-      <Card className="border-t-4 border-t-navy bg-white shadow-sm">
-        <div className="p-5 flex flex-wrap items-center justify-between gap-4 border-b border-gray-100">
+      <Card className="border-t-4 border-t-[#2563EB] bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
+        <div className="p-5 flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#0D0D0D]">
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="text-xs uppercase font-semibold text-gray-500 tracking-wider">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[10px] uppercase font-bold text-[#4B5563] tracking-widest">
                 Run ID:
               </span>
-              <span className="font-mono text-xs bg-gray-100 px-2 py-0.5 rounded text-gray-700">
+              <span className="text-xs bg-[#EEEDE8] px-2 py-0.5 border border-[#0D0D0D] text-[#0D0D0D] font-bold">
                 {runId}
               </span>
-              <span className="text-gray-300">|</span>
-              <span className="text-xs text-gray-500">{modelVersion}</span>
-              <span className="text-gray-300">|</span>
-              <span className="text-xs text-gray-500">{datasetSnapshot}</span>
+              <span className="text-[#0D0D0D]">|</span>
+              <span className="text-xs text-[#4B5563] font-bold">{modelVersion}</span>
+              <span className="text-[#0D0D0D]">|</span>
+              <span className="text-xs text-[#4B5563] font-bold">{datasetSnapshot}</span>
             </div>
-            <h2 className="text-xl font-bold text-navy flex items-center gap-2">
+            <h2 className="text-xl font-black text-[#0D0D0D] uppercase tracking-widest flex items-center gap-2">
               Terrain Analog Comparison
-              <span className="text-sm font-normal text-gray-500 font-mono">
+              <span className="text-xs font-normal text-[#4B5563]">
                 [{candidate.candidate_id}]
               </span>
             </h2>
@@ -178,31 +187,31 @@ export function ComparePanel({
 
           <div className="flex items-center gap-6">
             <div className="text-right">
-              <div className="text-xs uppercase tracking-wider text-gray-500 font-medium">
-                Similarity Percentile (relative, not a probability)
+              <div className="text-[10px] uppercase tracking-widest text-[#4B5563] font-bold">
+                Similarity Percentile (Relative)
               </div>
-              <div className="text-3xl font-extrabold font-mono text-navy">
+              <div className="text-3xl font-black text-[#2563EB]">
                 {candidate.aggregate_similarity_percentile.toFixed(1)}
-                <span className="text-lg font-normal text-gray-400">%ile</span>
+                <span className="text-base font-bold text-[#4B5563]">%ile</span>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={() => handleExport('csv')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-gray-300 rounded hover:bg-gray-50 text-gray-700"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-black uppercase tracking-widest border-2 border-[#0D0D0D] bg-[#FFFFFF] text-[#0D0D0D] hover:bg-[#EEEDE8] transition-colors"
               >
                 <Download size={13} /> CSV
               </button>
               <button
                 onClick={() => handleExport('geojson')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-gray-300 rounded hover:bg-gray-50 text-gray-700"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-black uppercase tracking-widest border-2 border-[#0D0D0D] bg-[#FFFFFF] text-[#0D0D0D] hover:bg-[#EEEDE8] transition-colors"
               >
                 <Download size={13} /> GeoJSON
               </button>
               <button
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-navy text-white rounded hover:bg-mars-red transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-black uppercase tracking-widest bg-[#2563EB] text-[#FFFFFF] hover:bg-[#1D4ED8] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] transition-colors"
               >
                 <Printer size={13} /> Print Report
               </button>
@@ -212,11 +221,11 @@ export function ComparePanel({
 
         {/* ── Dismissible 'How to read this page' ────────────────────────── */}
         {showHowToRead && (
-          <div className="mx-5 my-4 bg-cream/70 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 flex items-start justify-between gap-3">
-            <div className="flex items-start gap-2">
-              <Info size={16} className="text-amber-600 mt-0.5 shrink-0" />
+          <div className="mx-5 my-4 bg-[#EFF6FF] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] p-3.5 text-xs text-[#0D0D0D] flex items-start justify-between gap-3">
+            <div className="flex items-start gap-2.5">
+              <Info size={16} className="text-[#2563EB] mt-0.5 shrink-0" />
               <p className="leading-relaxed">
-                <strong>How to read this comparison:</strong> This view evaluates terrain shape and texture
+                <strong className="text-[#2563EB] uppercase">How to read this comparison:</strong> This view evaluates terrain shape and texture
                 between an Earth elevation patch and its top {matches.length || 5} closest Mars analog patches.
                 The <strong>similarity percentile</strong> measures how close the feature distance is compared
                 to the leave-one-region-out Mars baseline distribution. It is a relative geometric metric,
@@ -225,7 +234,7 @@ export function ComparePanel({
             </div>
             <button
               onClick={() => setShowHowToRead(false)}
-              className="text-amber-600 hover:text-amber-900 font-bold px-1.5"
+              className="text-[#0D0D0D] hover:text-[#2563EB] font-black text-sm px-1.5"
             >
               ×
             </button>
@@ -234,77 +243,74 @@ export function ComparePanel({
       </Card>
 
       {/* ── 2. Image Comparison (A/B Interactive View) ─────────────────── */}
-      <Card className="bg-white p-5 shadow-sm space-y-4">
-        <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-gray-100">
-          <h3 className="font-semibold text-sm uppercase tracking-wide text-navy flex items-center gap-2">
-            <Layers size={16} className="text-earth-blue" />
+      <Card className="bg-[#FFFFFF] p-5 border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] space-y-4">
+        <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b-2 border-[#0D0D0D]">
+          <h3 className="font-black text-sm uppercase tracking-widest text-[#0D0D0D] flex items-center gap-2">
+            <Layers size={16} className="text-[#2563EB]" />
             Planetary Image Comparison (Synchronized Elevation Hillshade)
           </h3>
 
           {/* Mars selectable candidate strip */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-500 font-medium">Nearest Mars Patches:</span>
+            <span className="text-[10px] text-[#4B5563] font-bold uppercase tracking-widest">Nearest Mars Patches:</span>
             <div className="flex items-center gap-1.5">
               {matches.map((m) => (
                 <button
                   key={m.rank}
                   onClick={() => setSelectedRank(m.rank)}
-                  className={`px-2.5 py-1 text-xs rounded font-mono font-medium transition-all ${
+                  className={`px-2.5 py-1 text-xs font-black uppercase tracking-widest transition-colors ${
                     selectedRank === m.rank
-                      ? 'bg-mars-red text-white shadow-sm'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      ? 'bg-[#2563EB] text-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D]'
+                      : 'bg-[#EEEDE8] text-[#0D0D0D] border-2 border-[#0D0D0D] hover:bg-[#FFFFFF]'
                   }`}
                 >
-                  #{m.rank} {m.mars_region.split('_').slice(-2).join(' ')}
+                  #{m.rank}
                 </button>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Viewport controls */}
-        <div className="flex items-center justify-between text-xs text-gray-600 flex-wrap gap-4 bg-gray-50 px-3 py-2 rounded-md border border-gray-100">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <Sliders size={13} />
-              A/B Split: <span className="font-mono font-bold text-navy">{sliderPosition}%</span>
-            </span>
+        {/* View mode toggle & interactive controls */}
+        <div className="flex items-center justify-between flex-wrap gap-4 text-xs bg-[#EEEDE8] p-3 border-2 border-[#0D0D0D]">
+          <div className="flex items-center gap-3">
+            <Sliders size={15} className="text-[#2563EB]" />
+            <span className="font-bold uppercase tracking-widest text-[10px]">Split Position:</span>
             <input
               type="range"
               min="0"
               max="100"
               value={sliderPosition}
               onChange={(e) => setSliderPosition(Number(e.target.value))}
-              className="w-32 accent-navy"
+              className="w-28 accent-[#2563EB]"
             />
+            <span className="font-bold text-[#0D0D0D] w-10">{sliderPosition}%</span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              Overlay Blend: <span className="font-mono font-bold text-navy">{overlayOpacity}%</span>
-            </span>
+          <div className="flex items-center gap-3">
+            <span className="font-bold uppercase tracking-widest text-[10px]">Opacity:</span>
             <input
               type="range"
               min="0"
               max="100"
               value={overlayOpacity}
               onChange={(e) => setOverlayOpacity(Number(e.target.value))}
-              className="w-28 accent-navy"
+              className="w-28 accent-[#2563EB]"
             />
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setZoomLevel((z) => Math.max(50, z - 25))}
-              className="p-1 hover:bg-gray-200 rounded"
+              className="p-1 border border-[#0D0D0D] bg-[#FFFFFF] text-[#0D0D0D] hover:bg-[#EEEDE8] transition-colors"
               title="Zoom out"
             >
               <ZoomOut size={14} />
             </button>
-            <span className="font-mono font-semibold text-navy w-12 text-center">{zoomLevel}%</span>
+            <span className="font-black text-[#0D0D0D] w-12 text-center">{zoomLevel}%</span>
             <button
               onClick={() => setZoomLevel((z) => Math.min(250, z + 25))}
-              className="p-1 hover:bg-gray-200 rounded"
+              className="p-1 border border-[#0D0D0D] bg-[#FFFFFF] text-[#0D0D0D] hover:bg-[#EEEDE8] transition-colors"
               title="Zoom in"
             >
               <ZoomIn size={14} />
@@ -315,7 +321,7 @@ export function ComparePanel({
                 setSliderPosition(50)
                 setOverlayOpacity(60)
               }}
-              className="p-1 hover:bg-gray-200 rounded text-gray-500"
+              className="p-1 border border-[#0D0D0D] bg-[#FFFFFF] text-[#0D0D0D] hover:bg-[#EEEDE8] transition-colors"
               title="Reset view"
             >
               <Maximize2 size={14} />
@@ -328,14 +334,14 @@ export function ComparePanel({
           {/* Earth Side */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-earth-blue flex items-center gap-1.5">
+              <span className="font-black text-[#2563EB] uppercase tracking-widest flex items-center gap-1.5">
                 ● Earth Query Patch ({candidate.earth_region})
               </span>
-              <span className="font-mono text-gray-500 text-[11px]">
+              <span className="text-[#4B5563] text-[11px] font-bold">
                 {candidate.latitude.toFixed(4)}°N, {candidate.longitude.toFixed(4)}°E
               </span>
             </div>
-            <div className="relative h-64 bg-slate-900 rounded-lg overflow-hidden border border-gray-200 shadow-inner flex items-center justify-center">
+            <div className="relative h-64 bg-[#FAF9F6] overflow-hidden border-2 border-[#0D0D0D] flex items-center justify-center shadow-[2px_2px_0_#0D0D0D]">
               <img
                 src={earthImg}
                 alt={`Earth ${candidate.earth_region}`}
@@ -345,26 +351,26 @@ export function ComparePanel({
                   e.currentTarget.style.display = 'none'
                 }}
               />
-              <div className="absolute top-2 left-2 bg-navy/80 text-white font-mono text-[10px] px-2 py-0.5 rounded backdrop-blur-sm">
+              <div className="absolute top-2 left-2 bg-[#FFFFFF] text-[#0D0D0D] text-[10px] font-bold px-2 py-0.5 border-2 border-[#0D0D0D]">
                 Earth: {candidate.earth_region}
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2 text-[11px] bg-gray-50 p-2.5 rounded border border-gray-100 font-mono">
+            <div className="grid grid-cols-2 gap-2 text-[11px] bg-[#EEEDE8] p-2.5 border-2 border-[#0D0D0D]">
               <div>
-                <span className="text-gray-400 block text-[9px] uppercase">Resolution</span>
-                463.0 m/pixel
+                <span className="text-[#4B5563] block text-[9px] uppercase tracking-widest font-bold">Resolution</span>
+                <span className="text-[#0D0D0D] font-bold">463.0 m/pixel</span>
               </div>
               <div>
-                <span className="text-gray-400 block text-[9px] uppercase">Footprint</span>
-                32 × 32 px (14.8 km²)
+                <span className="text-[#4B5563] block text-[9px] uppercase tracking-widest font-bold">Footprint</span>
+                <span className="text-[#0D0D0D] font-bold">32 × 32 px (14.8 km²)</span>
               </div>
               <div>
-                <span className="text-gray-400 block text-[9px] uppercase">CRS Projection</span>
-                EPSG:4326 (WGS 84)
+                <span className="text-[#4B5563] block text-[9px] uppercase tracking-widest font-bold">CRS Projection</span>
+                <span className="text-[#0D0D0D] font-bold">EPSG:4326 (WGS 84)</span>
               </div>
               <div>
-                <span className="text-gray-400 block text-[9px] uppercase">Elevation Range</span>
-                142 m to 618 m
+                <span className="text-[#4B5563] block text-[9px] uppercase tracking-widest font-bold">Elevation Range</span>
+                <span className="text-[#0D0D0D] font-bold">142 m to 618 m</span>
               </div>
             </div>
           </div>
@@ -372,14 +378,14 @@ export function ComparePanel({
           {/* Mars Side */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-mars-red flex items-center gap-1.5">
+              <span className="font-black text-[#0D0D0D] uppercase tracking-widest flex items-center gap-1.5">
                 ● Mars Analog #{selectedMatch.rank} ({selectedMatch.mars_region})
               </span>
-              <span className="font-mono text-gray-500 text-[11px]">
+              <span className="text-[#4B5563] text-[11px] font-bold">
                 {selectedMatch.latitude.toFixed(4)}°N, {selectedMatch.longitude.toFixed(4)}°E
               </span>
             </div>
-            <div className="relative h-64 bg-slate-900 rounded-lg overflow-hidden border border-gray-200 shadow-inner flex items-center justify-center">
+            <div className="relative h-64 bg-[#FAF9F6] overflow-hidden border-2 border-[#0D0D0D] flex items-center justify-center shadow-[2px_2px_0_#0D0D0D]">
               <img
                 src={marsImg}
                 alt={`Mars ${selectedMatch.mars_region}`}
@@ -389,29 +395,29 @@ export function ComparePanel({
                   e.currentTarget.style.display = 'none'
                 }}
               />
-              <div className="absolute top-2 left-2 bg-mars-red/80 text-white font-mono text-[10px] px-2 py-0.5 rounded backdrop-blur-sm">
+              <div className="absolute top-2 left-2 bg-[#2563EB] text-[#FFFFFF] text-[10px] font-bold px-2 py-0.5 border-2 border-[#0D0D0D]">
                 Mars: {selectedMatch.mars_region}
               </div>
-              <div className="absolute bottom-2 right-2 bg-black/75 text-cream font-mono text-[10px] px-2 py-0.5 rounded">
+              <div className="absolute bottom-2 right-2 bg-[#FFFFFF] text-[#0D0D0D] text-[10px] font-bold px-2 py-0.5 border-2 border-[#0D0D0D]">
                 Distance d = {selectedMatch.distance.toFixed(4)}
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2 text-[11px] bg-gray-50 p-2.5 rounded border border-gray-100 font-mono">
+            <div className="grid grid-cols-2 gap-2 text-[11px] bg-[#EEEDE8] p-2.5 border-2 border-[#0D0D0D]">
               <div>
-                <span className="text-gray-400 block text-[9px] uppercase">Instrument</span>
-                MOLA MEGDR (128 ppd)
+                <span className="text-[#4B5563] block text-[9px] uppercase tracking-widest font-bold">Instrument</span>
+                <span className="text-[#0D0D0D] font-bold">MOLA MEGDR (128 ppd)</span>
               </div>
               <div>
-                <span className="text-gray-400 block text-[9px] uppercase">Resolution (dx/dy)</span>
-                231.5 m × 463.1 m
+                <span className="text-[#4B5563] block text-[9px] uppercase tracking-widest font-bold">Resolution (dx/dy)</span>
+                <span className="text-[#0D0D0D] font-bold">231.5 m × 463.1 m</span>
               </div>
               <div>
-                <span className="text-gray-400 block text-[9px] uppercase">CRS Convention</span>
-                IAU_2000 (0–360°E)
+                <span className="text-[#4B5563] block text-[9px] uppercase tracking-widest font-bold">CRS Convention</span>
+                <span className="text-[#0D0D0D] font-bold">IAU_2000 (0–360°E)</span>
               </div>
               <div>
-                <span className="text-gray-400 block text-[9px] uppercase">Feature Distance</span>
-                d = {selectedMatch.distance.toFixed(4)}
+                <span className="text-[#4B5563] block text-[9px] uppercase tracking-widest font-bold">Feature Distance</span>
+                <span className="text-[#2563EB] font-bold">d = {selectedMatch.distance.toFixed(4)}</span>
               </div>
             </div>
           </div>
@@ -419,27 +425,27 @@ export function ComparePanel({
       </Card>
 
       {/* ── 3. Feature Comparison & Radar Chart ────────────────────────── */}
-      <Card className="bg-white p-5 shadow-sm space-y-5">
-        <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-gray-100">
+      <Card className="bg-[#FFFFFF] p-5 border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] space-y-5">
+        <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b-2 border-[#0D0D0D]">
           <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wide text-navy">
-              Topographic & Texture Feature Alignment
+            <h3 className="font-black text-sm uppercase tracking-widest text-[#0D0D0D]">
+              Topographic &amp; Texture Feature Alignment
             </h3>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-[#4B5563]">
               Evaluated on the exact 10 features stored in the runtime model in order.
             </p>
           </div>
 
           {/* Sigma scale tabs */}
-          <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-lg">
+          <div className="flex items-center gap-1.5 bg-[#EEEDE8] p-1 border-2 border-[#0D0D0D]">
             {(['1', '2', '4'] as const).map((s) => (
               <button
                 key={s}
                 onClick={() => setActiveSigma(s)}
-                className={`px-3 py-1 text-xs rounded-md font-mono font-medium transition-colors ${
+                className={`px-3 py-1 text-xs font-black uppercase tracking-widest transition-colors ${
                   activeSigma === s
-                    ? 'bg-navy text-white shadow-sm'
-                    : 'text-gray-600 hover:text-navy hover:bg-gray-200'
+                    ? 'bg-[#2563EB] text-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D]'
+                    : 'text-[#4B5563] hover:text-[#0D0D0D] hover:bg-[#FFFFFF]'
                 }`}
               >
                 σ = {s}
@@ -449,11 +455,11 @@ export function ComparePanel({
         </div>
 
         {/* Short explanation of selected sigma */}
-        <div className="bg-blue-50/60 border border-blue-100 rounded-md p-3 text-xs text-navy/90 flex items-center justify-between gap-3">
+        <div className="bg-[#EFF6FF] border-2 border-[#0D0D0D] p-3 text-xs text-[#0D0D0D] flex items-center justify-between gap-3">
           <div>
-            <strong>{scaleInfo[activeSigma].title}:</strong> {scaleInfo[activeSigma].desc}
+            <strong className="text-[#2563EB]">{scaleInfo[activeSigma].title}:</strong> {scaleInfo[activeSigma].desc}
           </div>
-          <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-earth-blue text-white shrink-0">
+          <span className="text-xs font-black px-2 py-0.5 bg-[#2563EB] text-[#FFFFFF] border border-[#0D0D0D] shrink-0 uppercase tracking-widest">
             Score: {candidate.scale_scores[activeSigma] ?? candidate.scale_scores[`sigma_${activeSigma}`] ?? '—'}%ile
           </span>
         </div>
@@ -461,118 +467,118 @@ export function ComparePanel({
         {/* Charts: Radar + Bar chart */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
           {/* Radar Chart */}
-          <div className="border border-gray-100 rounded-lg p-3 bg-gray-50/30">
-            <div className="text-xs font-semibold uppercase text-gray-600 mb-2 text-center">
+          <div className="border-2 border-[#0D0D0D] p-3 bg-[#FAF9F6] shadow-[2px_2px_0_#0D0D0D]">
+            <div className="text-xs font-black uppercase tracking-widest text-[#0D0D0D] mb-2 text-center">
               Normalized Feature Space Profile (Earth vs Mars)
             </div>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart data={radarData}>
-                  <PolarGrid stroke="#e5e7eb" />
-                  <PolarAngleAxis dataKey="feature" tick={{ fontSize: 9, fill: '#4b5563' }} />
-                  <PolarRadiusAxis angle={30} domain={[0, 1.2]} tick={{ fontSize: 8 }} />
+                  <PolarGrid stroke="#D1D5DB" />
+                  <PolarAngleAxis dataKey="feature" tick={{ fontSize: 9, fill: '#0D0D0D' }} />
+                  <PolarRadiusAxis angle={30} domain={[0, 1.2]} tick={{ fontSize: 8, fill: '#4B5563' }} />
                   <Radar
                     name="Earth"
                     dataKey="earth"
-                    stroke={EARTH_BLUE}
-                    fill={EARTH_BLUE}
-                    fillOpacity={0.4}
+                    stroke={ACCENT}
+                    fill={ACCENT}
+                    fillOpacity={0.35}
                   />
                   <Radar
                     name="Mars"
                     dataKey="mars"
-                    stroke={MARS_RED}
-                    fill={MARS_RED}
-                    fillOpacity={0.35}
+                    stroke="#0D0D0D"
+                    fill="#0D0D0D"
+                    fillOpacity={0.25}
                   />
-                  <RechartsTooltip />
+                  <RechartsTooltip {...tooltipStyle} />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
             <div className="flex items-center justify-center gap-6 text-xs mt-1">
-              <span className="flex items-center gap-1.5 font-medium text-earth-blue">
-                <span className="w-3 h-3 rounded-full bg-[#679CBC]" /> Earth Query
+              <span className="flex items-center gap-1.5 font-black text-[#2563EB] uppercase tracking-widest">
+                <span className="w-3 h-3 bg-[#2563EB] border border-[#0D0D0D]" /> Earth Query
               </span>
-              <span className="flex items-center gap-1.5 font-medium text-mars-red">
-                <span className="w-3 h-3 rounded-full bg-[#C11720]" /> Mars #{selectedMatch.rank}
+              <span className="flex items-center gap-1.5 font-black text-[#0D0D0D] uppercase tracking-widest">
+                <span className="w-3 h-3 bg-[#0D0D0D]" /> Mars #{selectedMatch.rank}
               </span>
             </div>
           </div>
 
           {/* Bar Chart: Distance Contribution */}
-          <div className="border border-gray-100 rounded-lg p-3 bg-gray-50/30">
-            <div className="text-xs font-semibold uppercase text-gray-600 mb-2 text-center">
+          <div className="border-2 border-[#0D0D0D] p-3 bg-[#FAF9F6] shadow-[2px_2px_0_#0D0D0D]">
+            <div className="text-xs font-black uppercase tracking-widest text-[#0D0D0D] mb-2 text-center">
               Distance Share per Feature (Where They Differ Most)
             </div>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={contributionData} layout="vertical" margin={{ left: 20, right: 20 }}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f3f4f6" />
-                  <XAxis type="number" unit="%" tick={{ fontSize: 10 }} />
-                  <YAxis dataKey="name" type="category" tick={{ fontSize: 9 }} width={100} />
-                  <RechartsTooltip />
-                  <Bar dataKey="share" name="Distance Contribution %" fill={NAVY} radius={[0, 4, 4, 0]} />
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#E5E7EB" />
+                  <XAxis type="number" unit="%" tick={{ fontSize: 10, fill: '#0D0D0D' }} />
+                  <YAxis dataKey="name" type="category" tick={{ fontSize: 9, fill: '#0D0D0D' }} width={100} />
+                  <RechartsTooltip {...tooltipStyle} />
+                  <Bar dataKey="share" name="Distance Contribution %" fill={ACCENT} radius={[0, 0, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
-            <div className="text-[10px] text-gray-500 text-center mt-1">
+            <div className="text-[10px] text-[#4B5563] text-center mt-1">
               Larger share means this feature contributed more to the Euclidean distance separation.
             </div>
           </div>
         </div>
 
         {/* Feature Table */}
-        <div className="overflow-x-auto rounded-lg border border-gray-200">
+        <div className="overflow-x-auto border-2 border-[#0D0D0D]">
           <table className="w-full text-xs text-left">
-            <thead className="bg-gray-50 border-b border-gray-200 text-gray-600 font-semibold uppercase text-[10px]">
+            <thead className="bg-[#EEEDE8] border-b-2 border-[#0D0D0D]">
               <tr>
-                <th className="px-3 py-2.5">Feature</th>
-                <th className="px-3 py-2.5 text-right">Earth Raw</th>
-                <th className="px-3 py-2.5 text-right">Mars Raw</th>
-                <th className="px-3 py-2.5 text-right">Scaled Diff (|Δ|)</th>
-                <th className="px-3 py-2.5 text-center">Agreement</th>
-                <th className="px-3 py-2.5 text-right">Share of Dist</th>
+                <th className="px-3 py-2.5 text-[#0D0D0D] text-[9px] uppercase tracking-widest font-bold">Feature</th>
+                <th className="px-3 py-2.5 text-right text-[#0D0D0D] text-[9px] uppercase tracking-widest font-bold">Earth Raw</th>
+                <th className="px-3 py-2.5 text-right text-[#0D0D0D] text-[9px] uppercase tracking-widest font-bold">Mars Raw</th>
+                <th className="px-3 py-2.5 text-right text-[#0D0D0D] text-[9px] uppercase tracking-widest font-bold">Scaled Diff (|Δ|)</th>
+                <th className="px-3 py-2.5 text-center text-[#0D0D0D] text-[9px] uppercase tracking-widest font-bold">Agreement</th>
+                <th className="px-3 py-2.5 text-right text-[#0D0D0D] text-[9px] uppercase tracking-widest font-bold">Share of Dist</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 font-mono">
+            <tbody className="divide-y divide-[#EEEDE8]">
               {featureBreakdown.map((row: any) => {
                 const agreementChip =
                   row.agreement === 'close' ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-black uppercase tracking-widest bg-[#DCFCE7] border border-[#0D0D0D] text-[#15803D]">
                       <CheckCircle2 size={10} /> Close
                     </span>
                   ) : row.agreement === 'moderate' ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-black uppercase tracking-widest bg-[#FEF9C3] border border-[#0D0D0D] text-[#854D0E]">
                       <AlertCircle size={10} /> Moderate
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-black uppercase tracking-widest bg-[#FEE2E2] border border-[#0D0D0D] text-[#B91C1C]">
                       <XCircle size={10} /> Different
                     </span>
                   )
 
                 return (
-                  <tr key={row.feature_key} className="hover:bg-blue-50/30 transition-colors">
-                    <td className="px-3 py-2 font-sans font-medium text-gray-800">
-                      <div className="font-semibold">{row.plain_name}</div>
-                      <div className="text-[10px] text-gray-400 font-normal">{row.meaning}</div>
+                  <tr key={row.feature_key} className="hover:bg-[#EFF6FF] transition-colors">
+                    <td className="px-3 py-2 font-sans font-medium text-[#0D0D0D]">
+                      <div className="font-black uppercase tracking-widest text-[11px]">{row.plain_name}</div>
+                      <div className="text-[10px] text-[#4B5563] font-normal font-mono">{row.meaning}</div>
                     </td>
-                    <td className="px-3 py-2 text-right text-gray-700">
-                      {row.earth_raw} <span className="text-gray-400 text-[10px]">{row.unit}</span>
+                    <td className="px-3 py-2 text-right text-[#0D0D0D] font-bold">
+                      {row.earth_raw} <span className="text-[#4B5563] text-[10px] font-normal">{row.unit}</span>
                     </td>
-                    <td className="px-3 py-2 text-right text-gray-700">
-                      {row.mars_raw} <span className="text-gray-400 text-[10px]">{row.unit}</span>
+                    <td className="px-3 py-2 text-right text-[#0D0D0D] font-bold">
+                      {row.mars_raw} <span className="text-[#4B5563] text-[10px] font-normal">{row.unit}</span>
                     </td>
-                    <td className="px-3 py-2 text-right text-navy font-semibold">
+                    <td className="px-3 py-2 text-right text-[#2563EB] font-black">
                       {row.abs_diff.toFixed(2)}
                     </td>
                     <td className="px-3 py-2 text-center font-sans">{agreementChip}</td>
                     <td className="px-3 py-2 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <span>{row.distance_contribution_pct.toFixed(1)}%</span>
-                        <div className="w-12 bg-gray-200 h-1.5 rounded-full overflow-hidden">
+                        <span className="text-[#0D0D0D] font-bold">{row.distance_contribution_pct.toFixed(1)}%</span>
+                        <div className="w-12 bg-[#EEEDE8] border border-[#0D0D0D] h-2 overflow-hidden">
                           <div
-                            className="bg-navy h-full rounded-full"
+                            className="bg-[#2563EB] h-full"
                             style={{ width: `${Math.min(100, row.distance_contribution_pct * 2)}%` }}
                           />
                         </div>
@@ -587,27 +593,27 @@ export function ComparePanel({
       </Card>
 
       {/* ── 4. Baseline Distance Distribution ─────────────────────────── */}
-      <Card className="bg-white p-5 shadow-sm space-y-3">
-        <h3 className="font-semibold text-sm uppercase tracking-wide text-navy">
+      <Card className="bg-[#FFFFFF] p-5 border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] space-y-3">
+        <h3 className="font-black text-sm uppercase tracking-widest text-[#0D0D0D]">
           Where This Match Sits in the Mars Baseline Distribution
         </h3>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-[#4B5563]">
           Histogram of 3,624 leave-one-region-out Mars-to-Mars reference baseline distances (σ={activeSigma}).
         </p>
 
         <div className="h-44 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={baselineHistogram} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
-              <XAxis dataKey="range" tick={{ fontSize: 10 }} />
-              <YAxis tick={{ fontSize: 10 }} />
-              <RechartsTooltip />
-              <Bar dataKey="count" fill="#94a3b8" radius={[4, 4, 0, 0]} name="Reference Mars Pairs" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
+              <XAxis dataKey="range" tick={{ fontSize: 10, fill: '#0D0D0D' }} />
+              <YAxis tick={{ fontSize: 10, fill: '#0D0D0D' }} />
+              <RechartsTooltip {...tooltipStyle} />
+              <Bar dataKey="count" fill={ACCENT} radius={[0, 0, 0, 0]} name="Reference Mars Pairs" />
               <ReferenceLine
                 x="0.30-0.40"
-                stroke={MARS_RED}
+                stroke="#0D0D0D"
                 strokeWidth={2}
-                label={{ value: 'This Match (d=0.33)', fill: MARS_RED, fontSize: 10, position: 'top' }}
+                label={{ value: 'This Match (d=0.33)', fill: '#0D0D0D', fontSize: 10, position: 'top', fontWeight: 'bold' }}
               />
             </BarChart>
           </ResponsiveContainer>
@@ -615,45 +621,47 @@ export function ComparePanel({
       </Card>
 
       {/* ── 5. Plain English Explanation Card (Part D) ────────────────── */}
-      <Card className="bg-gradient-to-br from-cream/40 via-white to-blue-50/20 border-l-4 border-l-navy p-5 shadow-sm space-y-3">
-        <div className="flex items-center gap-2 text-navy font-semibold text-sm">
+      <Card className="bg-[#FFFFFF] border-l-4 border-l-[#2563EB] border-2 border-[#0D0D0D] p-5 space-y-3 shadow-[3px_3px_0_#2563EB]">
+        <div className="flex items-center gap-2 text-[#2563EB] font-black text-sm uppercase tracking-widest">
           <Info size={16} /> Plain-English Interpretation
         </div>
-        <p className="text-sm text-gray-700 leading-relaxed font-sans">
+        <p className="text-sm text-[#0D0D0D] leading-relaxed font-sans">
           {explanation.narrative}
         </p>
 
         {/* Collapsible Technical Details */}
-        <div className="pt-2 border-t border-gray-200">
+        <div className="pt-2 border-t-2 border-[#0D0D0D]">
           <button
             onClick={() => setShowTechDetails((v) => !v)}
-            className="flex items-center gap-1.5 text-xs text-navy font-semibold hover:underline"
+            className="flex items-center gap-1.5 text-xs text-[#2563EB] font-black uppercase tracking-widest hover:text-[#0D0D0D] transition-colors"
           >
             {showTechDetails ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             {showTechDetails ? 'Hide technical details' : 'Show technical details (z-scores, agreement thresholds)'}
           </button>
 
           {showTechDetails && (
-            <div className="mt-3 p-3 bg-gray-50 rounded border border-gray-200 font-mono text-[11px] space-y-1.5 text-gray-600">
-              <div><strong>Scaler:</strong> StandardScaler fit on 3,624 Mars patches (log1p transform)</div>
-              <div><strong>Thresholds:</strong> Close (&lt; 0.5 σ), Moderate (0.5 – 1.5 σ), Different (&gt; 1.5 σ)</div>
-              <div><strong>Distance metric:</strong> Standardized Euclidean metric over {featureBreakdown.length} dimensions</div>
-              <div><strong>Baseline population:</strong> N = 3,624 leave-one-region-out Mars baseline pairs</div>
+            <div className="mt-3 p-3 bg-[#EEEDE8] border-2 border-[#0D0D0D] text-[11px] space-y-1.5 text-[#0D0D0D]">
+              <div><strong className="text-[#0D0D0D]">Scaler:</strong> StandardScaler fit on 3,624 Mars patches (log1p transform)</div>
+              <div><strong className="text-[#0D0D0D]">Thresholds:</strong> Close (&lt; 0.5 σ), Moderate (0.5 – 1.5 σ), Different (&gt; 1.5 σ)</div>
+              <div><strong className="text-[#0D0D0D]">Distance metric:</strong> Standardized Euclidean metric over {featureBreakdown.length} dimensions</div>
+              <div><strong className="text-[#0D0D0D]">Baseline population:</strong> N = 3,624 leave-one-region-out Mars baseline pairs</div>
             </div>
           )}
         </div>
       </Card>
 
       {/* ── 6. Mandatory Caution Card ─────────────────────────────────── */}
-      <div className="bg-amber-50/80 border border-amber-200 rounded-lg p-4 text-xs text-amber-950 flex items-start gap-3">
-        <AlertCircle size={18} className="text-amber-600 shrink-0 mt-0.5" />
+      <div className="bg-[#FEF9C3] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] p-4 text-xs text-[#0D0D0D] flex items-start gap-3">
+        <AlertCircle size={18} className="text-[#854D0E] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
-          <strong>Scientific Caution:</strong> Compares terrain shape and texture only (elevation-derived).
+          <strong className="text-[#854D0E] uppercase">Scientific Caution:</strong> Compares terrain shape and texture only (elevation-derived).
           Not a measure of habitability, safety, geology or scientific equivalence.
           Coverage: 2 Earth study regions (Canadian Arctic, Dasht-e Lut) and 6 sampled Mars regions
-          (Utopia Basin, Utopia Rim, Vastitas Borealis A & B, Arcadia Plains, Arcadia Scarp).
+          (Utopia Basin, Utopia Rim, Vastitas Borealis A &amp; B, Arcadia Plains, Arcadia Scarp).
         </p>
       </div>
     </div>
   )
 }
+
+export default ComparePanel

@@ -10,27 +10,27 @@ export interface StatusBadgeProps {
 export function StatusBadge({ status, label, className = '' }: StatusBadgeProps) {
   const normalized = status.toLowerCase()
 
-  let bg = 'bg-gray-100 text-gray-700 border-gray-200'
+  let cls = 'bg-[#EEEDE8] text-[#4B5563] border border-[#0D0D0D]'
   let icon: React.ReactNode = null
 
   if (normalized === 'active' || normalized === 'complete' || normalized === 'pass') {
-    bg = 'bg-emerald-50 text-emerald-700 border-emerald-200'
+    cls = 'bg-[#DCFCE7] text-[#15803D] border border-[#0D0D0D]'
   } else if (normalized === 'experimental' || normalized === 'warn') {
-    bg = 'bg-amber-50 text-amber-700 border-amber-200'
+    cls = 'bg-[#FEF9C3] text-[#854D0E] border border-[#0D0D0D]'
   } else if (normalized === 'planned') {
-    bg = 'bg-gray-100 text-gray-600 border-gray-300'
+    cls = 'bg-[#EEEDE8] text-[#4B5563] border border-[#0D0D0D]'
   } else if (normalized === 'processing') {
-    bg = 'bg-blue-50 text-navy border-blue-200'
-    icon = <Loader2 size={12} className="animate-spin inline mr-1" />
+    cls = 'bg-[#DBEAFE] text-[#1D4ED8] border border-[#0D0D0D]'
+    icon = <Loader2 size={11} className="animate-spin inline mr-1" />
   } else if (normalized === 'error' || normalized === 'fail') {
-    bg = 'bg-red-50 text-mars-red border-red-200'
+    cls = 'bg-[#FEE2E2] text-[#B91C1C] border border-[#0D0D0D]'
   }
 
   const text = label || (normalized.charAt(0).toUpperCase() + normalized.slice(1))
 
   return (
     <span
-      className={`inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full border ${bg} ${className}`}
+      className={`inline-flex items-center text-[10px] font-mono font-bold px-2 py-0.5 uppercase tracking-widest ${cls} ${className}`}
     >
       {icon}
       {text}

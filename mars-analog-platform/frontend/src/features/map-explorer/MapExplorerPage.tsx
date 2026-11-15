@@ -60,171 +60,155 @@ const EARTH_REGIONS = [
 const MARS_REGIONS: MarsRegionData[] = [
   {
     id: 'mars_region_01',
-    name: 'Utopia Basin South',
+    name: 'Utopia Planitia Basin (R01)',
     lat: 60.0,
     lon: 105.0,
-    instrument: 'MOLA MEGDR',
-    referenceType: 'Northern Lowlands Plains',
-    bounds: [[55.0, 90.0], [65.0, 120.0]],
+    instrument: 'MOLA',
+    referenceType: 'Periglacial patterned ground / degraded craters',
+    bounds: [[50.0, 90.0], [70.0, 120.0]],
     imageUrl: '/static/previews/mars_region_01_hillshade.png',
   },
   {
     id: 'mars_region_02',
-    name: 'Utopia Rim Scarp',
+    name: 'Utopia Rim Scarp (R02)',
     lat: 73.0,
     lon: 110.0,
-    instrument: 'MOLA MEGDR',
-    referenceType: 'Basin Rim / Scarp Terrain',
-    bounds: [[68.0, 100.0], [78.0, 120.0]],
+    instrument: 'MOLA',
+    referenceType: 'High-latitude scalloped depressions / polygon plains',
+    bounds: [[65.0, 95.0], [80.0, 125.0]],
     imageUrl: '/static/previews/mars_region_02_hillshade.png',
   },
   {
     id: 'mars_region_03',
-    name: 'Vastitas Borealis A',
-    lat: 82.0,
-    lon: 120.0,
-    instrument: 'MOLA MEGDR',
-    referenceType: 'Polar Margin / Polygons',
-    bounds: [[78.0, 100.0], [87.0, 140.0]],
+    name: 'Vastitas Borealis Interior (R03)',
+    lat: 67.0,
+    lon: 145.0,
+    instrument: 'MOLA',
+    referenceType: 'Vast low-relief northern plains',
+    bounds: [[58.0, 130.0], [76.0, 160.0]],
     imageUrl: '/static/previews/mars_region_03_hillshade.png',
   },
   {
     id: 'mars_region_04',
-    name: 'Arcadia Plains',
+    name: 'Arcadia Planitia Smooth Plains (R04)',
     lat: 60.0,
     lon: 195.0,
-    instrument: 'MOLA MEGDR',
-    referenceType: 'Smooth Volcanic Plains',
-    bounds: [[55.0, 185.0], [65.0, 210.0]],
+    instrument: 'MOLA',
+    referenceType: 'Subsurface sheet-ice candidates / flow lobes',
+    bounds: [[50.0, 180.0], [70.0, 210.0]],
     imageUrl: '/static/previews/mars_region_04_hillshade.png',
   },
   {
     id: 'mars_region_05',
-    name: 'Arcadia Scarp',
+    name: 'Arcadia Northern Scarp (R05)',
     lat: 73.0,
-    lon: 210.0,
-    instrument: 'MOLA MEGDR',
-    referenceType: 'Degraded Flow Scarp',
-    bounds: [[68.0, 195.0], [78.0, 225.0]],
+    lon: 200.0,
+    instrument: 'MOLA',
+    referenceType: 'Transition scarps / polygonally fractured mantle',
+    bounds: [[65.0, 185.0], [80.0, 215.0]],
     imageUrl: '/static/previews/mars_region_05_hillshade.png',
   },
   {
     id: 'mars_region_06',
-    name: 'Vastitas Borealis B',
-    lat: 82.0,
-    lon: 230.0,
-    instrument: 'MOLA MEGDR',
-    referenceType: 'Circumpolar Vastitas Unit',
-    bounds: [[78.0, 205.0], [87.0, 255.0]],
+    name: 'Vastitas Borealis Eastern Margin (R06)',
+    lat: 67.0,
+    lon: 235.0,
+    instrument: 'MOLA',
+    referenceType: 'Dune corridors / degraded knobby terrain',
+    bounds: [[58.0, 220.0], [76.0, 250.0]],
     imageUrl: '/static/previews/mars_region_06_hillshade.png',
   },
 ]
 
 export function MapExplorerPage() {
   const [viewMode, setViewMode] = useState<'both' | 'earth' | 'mars'>('both')
-  const [scoreThreshold, setScoreThreshold] = useState<number>(60)
+  const [scoreThreshold, setScoreThreshold] = useState<number>(50)
+  const [showHillshades, setShowHillshades] = useState<boolean>(true)
   const [showEarthLayer, setShowEarthLayer] = useState<boolean>(true)
   const [showMarsLayer, setShowMarsLayer] = useState<boolean>(true)
-  const [showHillshades, setShowHillshades] = useState<boolean>(true)
-
-  // Optional external Mars tile URL from environment (e.g. real MOLA tile service)
-  const marsTileUrl = (import.meta as any).env?.VITE_MARS_TILE_URL || ''
 
   const filteredEarth = EARTH_CANDIDATES.filter((c) => c.score >= scoreThreshold)
+  const marsTileUrl = (import.meta as any).env?.VITE_MARS_TILE_URL || null
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="max-w-7xl mx-auto space-y-6 font-mono">
       <PageHeader
-        eyebrow="SPATIAL VIEW"
+        eyebrow="GEOSPATIAL INTELLIGENCE"
         title="Map Explorer"
-        subtitle="Independent planetary coordinate projections. Earth candidate patches and Mars analog references are rendered on distinct planetary surfaces using real dataset imagery."
+        subtitle="Independent planetary cartographic viewers showing Earth analog sites and sampled Mars reference regions."
       />
 
-      {/* Controls & Filter Header */}
-      <Card className="p-4 bg-white">
+      {/* Control Bar */}
+      <Card className="p-4 bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          {/* Mode switch */}
           <div className="flex items-center gap-2">
-            <span className="text-xs uppercase font-semibold text-gray-500 tracking-wider mr-2">
-              Display:
+            <span className="text-[10px] uppercase font-bold text-[#4B5563] tracking-widest mr-1">
+              View:
             </span>
-            <div className="flex bg-gray-100 p-1 rounded-lg border border-gray-200">
-              <button
-                onClick={() => setViewMode('both')}
-                className={`px-3 py-1 text-xs rounded-md font-medium transition-colors ${
-                  viewMode === 'both' ? 'bg-navy text-white shadow-sm' : 'text-gray-600 hover:text-navy'
-                }`}
-              >
-                Side by Side
-              </button>
-              <button
-                onClick={() => setViewMode('earth')}
-                className={`px-3 py-1 text-xs rounded-md font-medium transition-colors ${
-                  viewMode === 'earth' ? 'bg-earth-blue text-white shadow-sm' : 'text-gray-600 hover:text-navy'
-                }`}
-              >
-                Earth Only
-              </button>
-              <button
-                onClick={() => setViewMode('mars')}
-                className={`px-3 py-1 text-xs rounded-md font-medium transition-colors ${
-                  viewMode === 'mars' ? 'bg-mars-red text-white shadow-sm' : 'text-gray-600 hover:text-navy'
-                }`}
-              >
-                Mars Only
-              </button>
+            <div className="flex bg-[#EEEDE8] p-1 border-2 border-[#0D0D0D]">
+              {(['both', 'earth', 'mars'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  onClick={() => setViewMode(mode)}
+                  className={`px-3 py-1 text-xs font-bold uppercase tracking-widest transition-colors ${
+                    viewMode === mode
+                      ? 'bg-[#2563EB] text-[#FFFFFF] border border-[#0D0D0D]'
+                      : 'text-[#4B5563] hover:text-[#0D0D0D] hover:bg-[#FFFFFF]'
+                  }`}
+                >
+                  {mode === 'both' ? 'Dual View' : mode === 'earth' ? 'Earth Only' : 'Mars Only'}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Threshold slider */}
-          <div className="flex items-center gap-3 min-w-[260px] flex-1 max-w-md">
-            <span className="text-xs font-semibold text-gray-700 whitespace-nowrap">
-              Min Percentile: <span className="font-mono text-navy">{scoreThreshold}</span>
+          <div className="flex items-center gap-3">
+            <span className="text-[10px] uppercase font-bold text-[#4B5563] tracking-widest">
+              Threshold:
             </span>
             <input
               type="range"
-              min={0}
-              max={95}
-              step={5}
+              min="0"
+              max="95"
+              step="5"
               value={scoreThreshold}
               onChange={(e) => setScoreThreshold(Number(e.target.value))}
-              className="accent-navy flex-1"
+              className="w-28 accent-[#2563EB]"
             />
-            <span className="text-xs text-gray-400 font-mono">
-              ({filteredEarth.length}/{EARTH_CANDIDATES.length} shown)
+            <span className="text-xs font-bold text-[#2563EB] w-12 text-right">
+              ≥{scoreThreshold}%
             </span>
           </div>
 
-          {/* Layer toggles */}
           <div className="flex items-center gap-4 text-xs">
-            <label className="flex items-center gap-1.5 cursor-pointer font-medium text-navy">
+            <label className="flex items-center gap-1.5 cursor-pointer font-bold text-[#0D0D0D]">
               <input
                 type="checkbox"
                 checked={showEarthLayer}
                 onChange={(e) => setShowEarthLayer(e.target.checked)}
-                className="accent-earth-blue rounded"
+                className="accent-[#2563EB]"
               />
-              <span className="inline-block w-2.5 h-2.5 rounded-full bg-earth-blue" />
+              <span className="inline-block w-2.5 h-2.5 bg-[#2563EB] border border-[#0D0D0D]" />
               Earth Patches
             </label>
-            <label className="flex items-center gap-1.5 cursor-pointer font-medium text-navy">
+            <label className="flex items-center gap-1.5 cursor-pointer font-bold text-[#0D0D0D]">
               <input
                 type="checkbox"
                 checked={showMarsLayer}
                 onChange={(e) => setShowMarsLayer(e.target.checked)}
-                className="accent-mars-red rounded"
+                className="accent-[#2563EB]"
               />
-              <span className="inline-block w-2.5 h-2.5 rounded-full bg-mars-red" />
-              Mars Sample Regions
+              <span className="inline-block w-2.5 h-2.5 bg-[#0D0D0D] border border-[#0D0D0D]" />
+              Mars Regions
             </label>
-            <label className="flex items-center gap-1.5 cursor-pointer font-medium text-gray-600">
+            <label className="flex items-center gap-1.5 cursor-pointer font-bold text-[#4B5563]">
               <input
                 type="checkbox"
                 checked={showHillshades}
                 onChange={(e) => setShowHillshades(e.target.checked)}
-                className="accent-navy rounded"
+                className="accent-[#2563EB]"
               />
-              <Layers size={13} className="text-gray-500" />
+              <Layers size={13} className="text-[#0D0D0D]" />
               DEM Overlays
             </label>
           </div>
@@ -239,16 +223,16 @@ export function MapExplorerPage() {
       >
         {/* EARTH MAP PANEL */}
         {(viewMode === 'both' || viewMode === 'earth') && (
-          <Card className="flex flex-col border-t-4 border-t-earth-blue h-[560px]">
-            <div className="p-3 border-b border-gray-100 flex items-center justify-between bg-blue-50/20">
+          <Card className="flex flex-col border-2 border-[#0D0D0D] bg-[#FFFFFF] shadow-[3px_3px_0_#0D0D0D] h-[560px]">
+            <div className="p-3 border-b-2 border-[#0D0D0D] flex items-center justify-between bg-[#EEEDE8]">
               <div className="flex items-center gap-2">
-                <Globe size={16} className="text-earth-blue" />
-                <span className="font-bold text-xs uppercase tracking-wide text-navy">
+                <Globe size={15} className="text-[#2563EB]" />
+                <span className="font-black text-xs uppercase tracking-widest text-[#0D0D0D]">
                   Earth Candidates Map
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-gray-500 bg-white px-2 py-0.5 rounded border">
-                CRS: EPSG:4326 (WGS 84)
+              <span className="text-[10px] text-[#0D0D0D] font-bold bg-[#FFFFFF] px-2 py-0.5 border border-[#0D0D0D] uppercase tracking-widest">
+                CRS: EPSG:4326
               </span>
             </div>
 
@@ -261,13 +245,11 @@ export function MapExplorerPage() {
                 style={{ height: '100%', width: '100%' }}
                 scrollWheelZoom={true}
               >
-                {/* Earth world basemap is appropriate for Earth candidates */}
                 <TileLayer
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
 
-                {/* Real DEM hillshade overlays positioned by bounds */}
                 {showHillshades &&
                   EARTH_REGIONS.map((region) => (
                     <ImageOverlay
@@ -285,25 +267,25 @@ export function MapExplorerPage() {
                       center={[cand.lat, cand.lon]}
                       radius={9}
                       pathOptions={{
-                        color: '#0C324A',
-                        fillColor: '#679CBC',
-                        fillOpacity: Math.min(1, Math.max(0.4, cand.score / 100)),
+                        color: '#0D0D0D',
+                        fillColor: '#2563EB',
+                        fillOpacity: Math.min(1, Math.max(0.5, cand.score / 100)),
                         weight: 2,
                       }}
                     >
                       <Popup>
-                        <div className="font-sans text-xs space-y-1 p-1">
-                          <p className="font-bold text-navy">{cand.name}</p>
-                          <p className="font-mono text-gray-600">
+                        <div className="font-mono text-xs space-y-1 p-1 bg-[#FFFFFF] text-[#0D0D0D]">
+                          <p className="font-black text-[#0D0D0D] uppercase">{cand.name}</p>
+                          <p className="text-[#4B5563]">
                             {cand.lat.toFixed(2)}°, {cand.lon.toFixed(2)}°
                           </p>
                           <div className="flex items-center justify-between gap-3 pt-1">
-                            <span className="text-gray-500">Percentile:</span>
-                            <span className="font-mono font-bold text-navy bg-cream px-1.5 py-0.5 rounded">
+                            <span className="text-[#4B5563]">Percentile:</span>
+                            <span className="font-bold text-[#2563EB] bg-[#EFF6FF] px-1.5 py-0.5 border border-[#0D0D0D]">
                               {cand.score.toFixed(1)}%ile
                             </span>
                           </div>
-                          <p className="text-[10px] text-gray-400">Resolution: {cand.resolution}</p>
+                          <p className="text-[10px] text-[#4B5563]">Resolution: {cand.resolution}</p>
                         </div>
                       </Popup>
                     </CircleMarker>
@@ -311,37 +293,37 @@ export function MapExplorerPage() {
               </MapContainer>
 
               {/* Earth map legend overlay */}
-              <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm p-2.5 rounded-lg border border-gray-200 text-xs shadow-md z-[1000] pointer-events-auto">
-                <span className="font-semibold text-navy block text-[10px] uppercase mb-1">
-                  Earth Similarity Percentile
+              <div className="absolute bottom-3 left-3 bg-[#FFFFFF] p-2.5 border-2 border-[#0D0D0D] text-xs shadow-[2px_2px_0_#0D0D0D] z-[1000] pointer-events-auto">
+                <span className="font-black text-[#0D0D0D] block text-[9px] uppercase tracking-widest mb-1">
+                  Earth Similarity %ile
                 </span>
-                <div className="flex items-center gap-2 text-[11px] font-mono">
+                <div className="flex items-center gap-2 text-[10px] text-[#0D0D0D] font-bold">
                   <span>60%</span>
-                  <div className="w-20 h-2 rounded bg-gradient-to-r from-[#679CBC]/40 to-[#679CBC]" />
+                  <div className="w-20 h-2 border border-[#0D0D0D] bg-gradient-to-r from-[#EFF6FF] to-[#2563EB]" />
                   <span>100%</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-2.5 text-[11px] text-gray-500 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
-              <span>Showing {filteredEarth.length} candidate patches meeting threshold</span>
-              <span className="font-mono">ASTER GDEM v3 (463m resampled)</span>
+            <div className="p-2.5 text-[10px] text-[#0D0D0D] font-bold bg-[#EEEDE8] border-t-2 border-[#0D0D0D] flex items-center justify-between uppercase tracking-widest">
+              <span>Showing {filteredEarth.length} candidate patches</span>
+              <span>ASTER GDEM v3 (463m)</span>
             </div>
           </Card>
         )}
 
-        {/* MARS MAP PANEL — Neutral graticule-only frame with real MOLA hillshade overlays (NEVER Earth basemap) */}
+        {/* MARS MAP PANEL */}
         {(viewMode === 'both' || viewMode === 'mars') && (
-          <Card className="flex flex-col border-t-4 border-t-mars-red h-[560px]">
-            <div className="p-3 border-b border-gray-100 flex items-center justify-between bg-red-50/20">
+          <Card className="flex flex-col border-2 border-[#0D0D0D] bg-[#FFFFFF] shadow-[3px_3px_0_#0D0D0D] h-[560px]">
+            <div className="p-3 border-b-2 border-[#0D0D0D] flex items-center justify-between bg-[#EEEDE8]">
               <div className="flex items-center gap-2">
-                <Compass size={16} className="text-mars-red" />
-                <span className="font-bold text-xs uppercase tracking-wide text-navy">
-                  Mars Reference Regions (MOLA Corpus)
+                <Compass size={15} className="text-[#2563EB]" />
+                <span className="font-black text-xs uppercase tracking-widest text-[#0D0D0D]">
+                  Mars Reference Regions (MOLA)
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-mars-red bg-red-50 px-2 py-0.5 rounded border border-red-200">
-                CRS: IAU2000:49900 (Mars Planetocentric)
+              <span className="text-[10px] text-[#0D0D0D] font-bold bg-[#FFFFFF] px-2 py-0.5 border border-[#0D0D0D] uppercase tracking-widest">
+                CRS: IAU2000:49900
               </span>
             </div>
 
@@ -351,10 +333,9 @@ export function MapExplorerPage() {
                 zoom={2}
                 minZoom={1}
                 maxZoom={6}
-                style={{ height: '100%', width: '100%', backgroundColor: '#140c0a' }}
+                style={{ height: '100%', width: '100%', backgroundColor: '#FAF9F6' }}
                 scrollWheelZoom={true}
               >
-                {/* Optional real Mars tile service if configured in environment */}
                 {marsTileUrl ? (
                   <TileLayer
                     attribution='&copy; NASA/JPL/GSFC MOLA Science Team'
@@ -362,7 +343,6 @@ export function MapExplorerPage() {
                   />
                 ) : null}
 
-                {/* Real MOLA regional DEM hillshades positioned by actual bounds */}
                 {showHillshades &&
                   MARS_REGIONS.map((region) => (
                     <ImageOverlay
@@ -373,14 +353,13 @@ export function MapExplorerPage() {
                     />
                   ))}
 
-                {/* Region boundary boxes */}
                 {MARS_REGIONS.map((region) => (
                   <Rectangle
                     key={`box_${region.id}`}
                     bounds={region.bounds}
                     pathOptions={{
-                      color: '#C11720',
-                      weight: 1,
+                      color: '#0D0D0D',
+                      weight: 2,
                       dashArray: '4, 4',
                       fillOpacity: 0.05,
                     }}
@@ -394,21 +373,21 @@ export function MapExplorerPage() {
                       center={[mars.lat, mars.lon]}
                       radius={10}
                       pathOptions={{
-                        color: '#FEF1D5',
-                        fillColor: '#C11720',
+                        color: '#0D0D0D',
+                        fillColor: '#2563EB',
                         fillOpacity: 0.95,
                         weight: 2,
                       }}
                     >
                       <Popup>
-                        <div className="font-sans text-xs space-y-1 p-1">
-                          <p className="font-bold text-mars-red">{mars.name}</p>
-                          <p className="font-mono text-gray-600">
+                        <div className="font-mono text-xs space-y-1 p-1 bg-[#FFFFFF] text-[#0D0D0D]">
+                          <p className="font-black text-[#2563EB] uppercase">{mars.name}</p>
+                          <p className="text-[#4B5563]">
                             {mars.lat.toFixed(2)}°N, {mars.lon.toFixed(2)}°E
                           </p>
-                          <p className="text-gray-700">Geomorphic Unit: {mars.referenceType}</p>
-                          <p className="text-[10px] text-gray-400">Instrument: {mars.instrument} (463m)</p>
-                          <p className="text-[10px] font-mono text-navy">
+                          <p className="text-[#0D0D0D]">Unit: {mars.referenceType}</p>
+                          <p className="text-[10px] text-[#4B5563]">Instrument: {mars.instrument} (463m)</p>
+                          <p className="text-[10px] font-bold text-[#0D0D0D]">
                             Bounds: [{mars.bounds[0][0]}°–{mars.bounds[1][0]}°N, {mars.bounds[0][1]}°–{mars.bounds[1][1]}°E]
                           </p>
                         </div>
@@ -417,42 +396,41 @@ export function MapExplorerPage() {
                   ))}
               </MapContainer>
 
-              {/* Mars graticule / coordinate notice watermark */}
-              <div className="absolute bottom-3 right-3 bg-black/85 backdrop-blur-sm px-2.5 py-1 rounded text-[10px] font-mono text-cream/90 border border-white/10 z-[1000] pointer-events-none">
-                Longitude Convention: 0–360°E (IAU 2000)
+              <div className="absolute bottom-3 right-3 bg-[#FFFFFF] px-2.5 py-1 text-[9px] text-[#0D0D0D] font-bold border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D] uppercase tracking-widest z-[1000] pointer-events-none">
+                Convention: 0–360°E (IAU 2000)
               </div>
 
               {/* Mars legend overlay */}
-              <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm p-2.5 rounded-lg border border-gray-200 text-xs shadow-md z-[1000] pointer-events-auto">
-                <span className="font-semibold text-navy block text-[10px] uppercase mb-1">
+              <div className="absolute bottom-3 left-3 bg-[#FFFFFF] p-2.5 border-2 border-[#0D0D0D] text-xs shadow-[2px_2px_0_#0D0D0D] z-[1000] pointer-events-auto">
+                <span className="font-black text-[#0D0D0D] block text-[9px] uppercase tracking-widest mb-1">
                   Mars Corpus (6 Regions)
                 </span>
-                <div className="space-y-1 text-[11px]">
+                <div className="space-y-1 text-[10px]">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-mars-red inline-block" />
-                    <span className="text-gray-700">MOLA Regional Centers</span>
+                    <span className="w-2.5 h-2.5 bg-[#2563EB] border border-[#0D0D0D] inline-block" />
+                    <span className="text-[#0D0D0D] font-bold">MOLA Centers</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-3 h-2 border border-mars-red border-dashed bg-mars-red/10 inline-block" />
-                    <span className="text-gray-500 text-[10px]">MOLA Regional Footprints</span>
+                    <span className="w-3 h-2 border-2 border-[#0D0D0D] border-dashed bg-[#EEEDE8] inline-block" />
+                    <span className="text-[#4B5563]">MOLA Footprints</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="p-2.5 text-[11px] text-gray-500 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
-              <span>Mars Global Reference Corpus (Leave-One-Region-Out Baseline)</span>
-              <span className="font-mono text-mars-red">MOLA MEGDR v2 (463m resampled)</span>
+            <div className="p-2.5 text-[10px] text-[#0D0D0D] font-bold bg-[#EEEDE8] border-t-2 border-[#0D0D0D] flex items-center justify-between uppercase tracking-widest">
+              <span>Leave-One-Region-Out Baseline</span>
+              <span className="font-bold text-[#2563EB]">MOLA MEGDR v2 (463m)</span>
             </div>
           </Card>
         )}
       </div>
 
       {/* Planetary Separability Notice */}
-      <div className="flex items-start gap-3 p-4 bg-cream/70 rounded-[10px] border border-cream text-xs text-navy leading-relaxed">
-        <Info size={16} className="text-navy shrink-0 mt-0.5" />
+      <div className="flex items-start gap-3 p-4 bg-[#EEEDE8] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] text-xs text-[#0D0D0D] leading-relaxed">
+        <Info size={16} className="text-[#2563EB] shrink-0 mt-0.5" />
         <div>
-          <span className="font-bold uppercase tracking-wider text-[11px] mr-1">
+          <span className="font-black uppercase tracking-widest text-[10px] text-[#0D0D0D] mr-1 block mb-0.5">
             Astronomical Reference Note:
           </span>
           Earth and Mars are distinct celestial bodies with disparate gravitational, geologic, and coordinate

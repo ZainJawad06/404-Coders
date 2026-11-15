@@ -12,9 +12,9 @@ export function LoadingSpinner({
   size = 28,
 }: LoadingSpinnerProps) {
   return (
-    <div className={`flex flex-col items-center justify-center p-8 text-gray-500 gap-3 ${className}`}>
-      <Loader2 size={size} className="animate-spin text-navy" />
-      <span className="text-sm font-medium text-gray-600 font-mono text-xs">{label}</span>
+    <div className={`flex flex-col items-center justify-center p-8 gap-4 ${className}`}>
+      <Loader2 size={size} className="animate-spin text-[#2563EB]" />
+      <span className="text-xs font-mono font-bold text-[#0D0D0D] uppercase tracking-widest">{label}</span>
     </div>
   )
 }

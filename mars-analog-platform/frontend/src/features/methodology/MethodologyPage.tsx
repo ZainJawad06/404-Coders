@@ -3,11 +3,6 @@ import { Download } from 'lucide-react';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Card } from '../../components/ui/Card';
 
-// ─── Design tokens ────────────────────────────────────────────────────────────
-const NAVY = '#0C324A';
-const EARTH_BLUE = '#679CBC';
-const CREAM = '#FEF1D5';
-
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const PIPELINE_STEPS = [
@@ -72,7 +67,7 @@ function SectionAnchor({ id }: { id: string }) {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-xl font-semibold mb-5" style={{ color: NAVY }}>
+    <h2 className="text-sm font-black mb-5 text-[#0D0D0D] uppercase tracking-widest font-mono border-b-2 border-[#0D0D0D] pb-3">
       {children}
     </h2>
   );
@@ -83,25 +78,20 @@ function PipelineSection() {
     <section className="mb-12">
       <SectionAnchor id="pipeline" />
       <SectionTitle>Processing Pipeline</SectionTitle>
-      <div className="relative">
+      <div className="relative space-y-4">
         {PIPELINE_STEPS.map((s, idx) => (
-          <div key={s.step} className="flex items-start gap-4 mb-4">
-            {/* Number badge + connector */}
+          <div key={s.step} className="flex items-start gap-4">
             <div className="flex flex-col items-center shrink-0">
-              <div
-                className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0"
-                style={{ backgroundColor: NAVY }}
-              >
+              <div className="w-7 h-7 bg-[#2563EB] text-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] flex items-center justify-center text-xs font-black font-mono shrink-0">
                 {s.step}
               </div>
               {idx < PIPELINE_STEPS.length - 1 && (
-                <div className="w-0.5 flex-1 mt-1" style={{ backgroundColor: EARTH_BLUE, minHeight: '1.25rem' }} />
+                <div className="w-0.5 flex-1 mt-1 bg-[#0D0D0D]" style={{ minHeight: '1.25rem' }} />
               )}
             </div>
-            {/* Content */}
             <div className="pb-4">
-              <p className="font-semibold text-gray-800">{s.name}</p>
-              <p className="text-sm text-gray-500 mt-0.5">{s.description}</p>
+              <p className="font-black text-[#0D0D0D] font-mono text-sm uppercase tracking-wide">{s.name}</p>
+              <p className="text-xs text-[#4B5563] font-mono mt-0.5 leading-relaxed">{s.description}</p>
             </div>
           </div>
         ))}
@@ -117,10 +107,13 @@ function FeaturesSection() {
       <SectionTitle>The 10 Features</SectionTitle>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {FEATURES.map((f) => (
-          <Card key={f.name} className="p-4">
-            <code className="text-sm font-bold" style={{ color: NAVY }}>{f.name}</code>
-            <p className="text-sm text-gray-600 mt-1">{f.definition}</p>
-          </Card>
+          <div
+            key={f.name}
+            className="bg-[#FFFFFF] border-2 border-[#0D0D0D] p-4 shadow-[3px_3px_0_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] transition-transform"
+          >
+            <code className="text-xs font-black text-[#2563EB] font-mono uppercase tracking-widest">{f.name}</code>
+            <p className="text-xs text-[#4B5563] font-mono mt-1.5 leading-relaxed">{f.definition}</p>
+          </div>
         ))}
       </div>
     </section>
@@ -132,26 +125,26 @@ function ScoringSection() {
     <section className="mb-12">
       <SectionAnchor id="scoring" />
       <SectionTitle>Scoring</SectionTitle>
-      <Card className="p-6 prose prose-sm max-w-none">
-        <p className="text-gray-700 leading-relaxed mb-3">
-          After KNN retrieval, each Earth patch receives a raw <strong>feature-space distance</strong> for every Mars
+      <Card className="p-6 bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] space-y-4">
+        <p className="text-sm text-[#0D0D0D] leading-relaxed font-mono">
+          After KNN retrieval, each Earth patch receives a raw <strong className="text-[#2563EB]">feature-space distance</strong> for every Mars
           candidate. A lower distance indicates greater topographic similarity.
         </p>
-        <p className="text-gray-700 leading-relaxed mb-3">
-          To make distances interpretable, the system converts them into <strong>similarity percentiles</strong>. The
+        <p className="text-sm text-[#0D0D0D] leading-relaxed font-mono">
+          To make distances interpretable, the system converts them into <strong className="text-[#2563EB]">similarity percentiles</strong>. The
           distances between all Mars patches in the reference database are pre-computed to form a null distribution.
           A patch whose distance sits at the 80th percentile of that distribution is{' '}
-          <em>more similar than 80% of random Mars-to-Mars comparisons</em>.
+          <em className="text-[#2563EB] font-bold">more similar than 80% of random Mars-to-Mars comparisons</em>.
         </p>
-        <p className="text-gray-700 leading-relaxed mb-3">
+        <p className="text-sm text-[#0D0D0D] leading-relaxed font-mono">
           Scores are computed independently for each smoothing scale (σ=1, σ=2, σ=4) and then aggregated by taking
-          the arithmetic mean. The resulting <strong>aggregate similarity percentile</strong> provides a single
+          the arithmetic mean. The resulting <strong className="text-[#0D0D0D]">aggregate similarity percentile</strong> provides a single
           sortable value per candidate.
         </p>
-        <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded p-3">
-          ⚠️ Similarity percentile is a <strong>rank</strong>, not a probability. A score of 90 does not mean the
+        <div className="border-2 border-[#0D0D0D] bg-[#FEF9C3] shadow-[2px_2px_0_#0D0D0D] p-3 text-xs text-[#0D0D0D] font-mono">
+          <span className="font-bold text-[#854D0E] mr-1">⚠️ CAUTION:</span> Similarity percentile is a <strong className="text-[#0D0D0D]">rank</strong>, not a probability. A score of 90 does not mean the
           Earth site has a 90% chance of being geologically equivalent to the Mars location.
-        </p>
+        </div>
       </Card>
     </section>
   );
@@ -171,20 +164,22 @@ function GlossarySection() {
       <SectionTitle>Glossary</SectionTitle>
       <input
         type="search"
-        placeholder="Search terms…"
+        placeholder="SEARCH TERMS…"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="w-full mb-5 px-4 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2"
-        style={{ '--tw-ring-color': EARTH_BLUE } as React.CSSProperties}
+        className="w-full mb-5 px-4 py-2 bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] text-[#0D0D0D] text-xs font-mono uppercase focus:outline-none focus:border-[#2563EB] placeholder:text-[#9CA3AF] font-bold"
       />
       {filtered.length === 0 ? (
-        <p className="text-sm text-gray-400 italic">No matching terms.</p>
+        <p className="text-xs text-[#4B5563] font-mono uppercase tracking-widest italic">No matching terms.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {filtered.map((t) => (
-            <div key={t.term} className="border border-gray-200 rounded-lg p-3 bg-white">
-              <code className="font-bold text-sm" style={{ color: NAVY }}>{t.term}</code>
-              <p className="text-xs text-gray-600 mt-1 leading-relaxed">{t.definition}</p>
+            <div
+              key={t.term}
+              className="border-2 border-[#0D0D0D] p-3 bg-[#FFFFFF] shadow-[2px_2px_0_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] transition-transform"
+            >
+              <code className="font-black text-xs text-[#2563EB] font-mono uppercase tracking-widest">{t.term}</code>
+              <p className="text-xs text-[#4B5563] font-mono mt-1.5 leading-relaxed">{t.definition}</p>
             </div>
           ))}
         </div>
@@ -198,14 +193,11 @@ function LimitationsSection() {
     <section className="mb-12">
       <SectionAnchor id="limitations" />
       <SectionTitle>Known Limitations</SectionTitle>
-      <Card className="p-6" style={{ backgroundColor: CREAM }}>
+      <Card className="p-6 bg-[#EEEDE8] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
         <ol className="space-y-3 list-none">
           {LIMITATIONS.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-3 text-sm text-gray-800">
-              <span
-                className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold mt-0.5"
-                style={{ backgroundColor: NAVY }}
-              >
+            <li key={idx} className="flex items-start gap-3 text-xs text-[#0D0D0D] font-mono">
+              <span className="shrink-0 w-5 h-5 bg-[#0D0D0D] flex items-center justify-center text-[#FFFFFF] text-[9px] font-black font-mono mt-0.5">
                 {idx + 1}
               </span>
               <span className="leading-relaxed">{item}</span>
@@ -221,16 +213,15 @@ function LimitationsSection() {
 
 export function MethodologyPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-6xl mx-auto px-6 py-10">
+    <div className="min-h-screen bg-[#F4F3EE]">
+      <div className="max-w-6xl mx-auto px-6 py-10 font-mono">
         <div className="flex items-center justify-between mb-8">
           <PageHeader eyebrow="DOCUMENTATION" title="Methodology & Glossary" />
           <button
             onClick={() => alert('Technical Note PDF download — not yet implemented in this preview build.')}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm font-medium shrink-0 self-end mb-1 transition-opacity hover:opacity-90"
-            style={{ backgroundColor: NAVY }}
+            className="flex items-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] text-xs font-black uppercase tracking-widest font-mono shrink-0 self-end mb-1 border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] transition-colors"
           >
-            <Download size={15} />
+            <Download size={14} />
             Technical Note
           </button>
         </div>
@@ -238,15 +229,14 @@ export function MethodologyPage() {
         <div className="flex gap-8">
           {/* ── Left nav ── */}
           <nav className="hidden lg:block w-56 shrink-0">
-            <div className="sticky top-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">On this page</p>
+            <div className="sticky top-20">
+              <p className="text-[9px] font-bold uppercase tracking-widest text-[#4B5563] font-mono mb-3">On this page</p>
               <ul className="space-y-1">
                 {SECTIONS.map((s) => (
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="block text-sm py-1 px-2 rounded transition-colors hover:bg-blue-50"
-                      style={{ color: NAVY }}
+                      className="block text-xs py-1.5 px-2.5 border-l-2 border-transparent text-[#4B5563] hover:text-[#0D0D0D] hover:bg-[#EEEDE8] hover:border-[#2563EB] font-mono uppercase tracking-widest transition-colors font-bold"
                     >
                       {s.label}
                     </a>
@@ -271,4 +261,3 @@ export function MethodologyPage() {
 }
 
 export default MethodologyPage;
-

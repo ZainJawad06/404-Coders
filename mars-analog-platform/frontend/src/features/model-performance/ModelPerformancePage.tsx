@@ -16,14 +16,7 @@ import {
   Award,
 } from 'lucide-react';
 import { PageHeader } from '../../components/ui/PageHeader';
-import { Card } from '../../components/ui/Card';
 import { useModels, useAnalysisResults } from '../../lib/api/hooks';
-
-// ─── Design tokens ────────────────────────────────────────────────────────────
-const MARS_RED = '#C11720';
-const EARTH_BLUE = '#679CBC';
-const NAVY = '#0C324A';
-const CREAM = '#FEF1D5';
 
 // ─── Real Mars Baseline Data for the 6 Study Regions ─────────────────────────
 const baselineData = [
@@ -190,9 +183,9 @@ print(f"Total Terrain Score: {total_score * 100:.2f}")
 
 function ValidationBanner() {
   return (
-    <div className="bg-amber-50 border-l-4 border-amber-500 rounded-r-lg p-4 mb-8">
-      <p className="text-amber-900 text-sm leading-relaxed">
-        <span className="font-semibold">⚠️ No validated overall analog-retrieval accuracy is established for this system.</span>{' '}
+    <div className="bg-[#FEF9C3] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] p-4 mb-8">
+      <p className="text-[#0D0D0D] text-xs leading-relaxed font-mono">
+        <span className="font-bold text-[#854D0E] uppercase mr-1">⚠️ No validated overall analog-retrieval accuracy is established for this system.</span>{' '}
         The metrics below describe internal consistency, feature space stability, and reproduction accuracy of the retrieval model — not
         ground-truth validation against confirmed Earth–Mars analogs.
       </p>
@@ -203,13 +196,13 @@ function ValidationBanner() {
 function SectionHeading({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <div className="mb-4">
-      <h2 className="text-lg font-semibold" style={{ color: NAVY }}>{title}</h2>
-      {subtitle && <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>}
+      <h2 className="text-sm font-black text-[#0D0D0D] uppercase tracking-widest font-mono">{title}</h2>
+      {subtitle && <p className="text-xs text-[#4B5563] font-mono mt-0.5">{subtitle}</p>}
     </div>
   );
 }
 
-// ─── NEW: Model Accuracy & Reproduction Snippet Section ───────────────────────
+// ─── Model Accuracy & Reproduction Snippet Section ───────────────────────
 function ScoreReproductionSection() {
   const [activeTab, setActiveTab] = useState<'overview' | 'short' | 'full' | 'output'>('overview');
   const [copied, setCopied] = useState(false);
@@ -230,129 +223,110 @@ function ScoreReproductionSection() {
   };
 
   return (
-    <Card className="p-6 mb-8 border-t-4 border-t-earth-blue">
+    <div className="p-6 mb-8 border-t-4 border-t-[#2563EB] bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <div>
           <div className="flex items-center gap-2">
-            <Award size={20} className="text-earth-blue" />
-            <h2 className="text-lg font-bold" style={{ color: NAVY }}>
-              Model Accuracy & Score Reproduction Verification
+            <Award size={20} className="text-[#2563EB]" />
+            <h2 className="text-sm font-black text-[#0D0D0D] uppercase tracking-widest font-mono">
+              Model Accuracy &amp; Score Reproduction Verification
             </h2>
           </div>
-          <p className="text-sm text-gray-500 mt-0.5">
-            Validation of the terrain scoring pipeline via <code className="text-navy font-semibold">check_score_reproduction.py</code>
+          <p className="text-xs text-[#4B5563] font-mono mt-0.5">
+            Validation of the terrain scoring pipeline via <code className="text-[#0D0D0D] font-bold">check_score_reproduction.py</code>
           </p>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
-          <CheckCircle2 size={14} className="text-emerald-600" />
-          100.0% Parity Accuracy (PASS)
+        <span className="inline-flex items-center gap-1.5 bg-[#DCFCE7] text-[#15803D] border border-[#0D0D0D] text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1">
+          <CheckCircle2 size={12} />
+          100.0% PARITY ACCURACY (PASS)
         </span>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div className="p-4 bg-blue-50/50 rounded-xl border border-blue-200">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-gray-500 block mb-1">
+        <div className="p-4 bg-[#EEEDE8] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]">
+          <span className="text-[9px] uppercase font-mono tracking-widest text-[#4B5563] font-bold block mb-1">
             Total Terrain Score
           </span>
-          <div className="text-3xl font-mono font-bold text-navy">
+          <div className="text-3xl font-mono font-black text-[#0D0D0D]">
             {totalScorePct.toFixed(2)}
-            <span className="text-base font-normal text-gray-500">%</span>
+            <span className="text-base font-normal text-[#4B5563]">%</span>
           </div>
-          <span className="text-xs text-earth-blue font-mono mt-1 block">
+          <span className="text-xs text-[#2563EB] font-mono font-bold mt-1 block">
             {totalScore.toFixed(6)} aggregate
           </span>
         </div>
 
-        <div className="p-4 bg-emerald-50/50 rounded-xl border border-emerald-200">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-gray-500 block mb-1">
+        <div className="p-4 bg-[#EEEDE8] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]">
+          <span className="text-[9px] uppercase font-mono tracking-widest text-[#4B5563] font-bold block mb-1">
             Reproduction Parity
           </span>
-          <div className="text-3xl font-mono font-bold text-emerald-700">
-            100.0<span className="text-base font-normal text-emerald-500">%</span>
+          <div className="text-3xl font-mono font-black text-[#15803D]">
+            100.0<span className="text-base font-normal text-[#15803D]/70">%</span>
           </div>
-          <span className="text-xs text-emerald-600 font-mono mt-1 block">
+          <span className="text-xs text-[#15803D] font-mono font-bold mt-1 block">
             Max diff &lt; 4.26e-07
           </span>
         </div>
 
-        <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-gray-500 block mb-1">
+        <div className="p-4 bg-[#EEEDE8] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]">
+          <span className="text-[9px] uppercase font-mono tracking-widest text-[#4B5563] font-bold block mb-1">
             Evaluation Candidate
           </span>
-          <div className="text-sm font-bold text-navy mt-1">
+          <div className="text-sm font-black text-[#0D0D0D] font-mono mt-1">
             Canadian High Arctic
           </div>
-          <span className="text-xs text-gray-500 font-mono mt-1 block">
+          <span className="text-xs text-[#4B5563] font-mono mt-1 block">
             75.06742°N, -110.93239°W
           </span>
         </div>
 
-        <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-gray-500 block mb-1">
+        <div className="p-4 bg-[#EEEDE8] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]">
+          <span className="text-[9px] uppercase font-mono tracking-widest text-[#4B5563] font-bold block mb-1">
             Verification Script
           </span>
-          <div className="text-sm font-mono font-bold text-navy mt-1 truncate">
+          <div className="text-sm font-mono font-black text-[#0D0D0D] mt-1 truncate">
             check_score_reproduction.py
           </div>
-          <span className="text-xs text-emerald-700 font-medium mt-1 flex items-center gap-1">
+          <span className="text-xs text-[#15803D] font-mono font-bold mt-1 flex items-center gap-1">
             <Check size={12} /> Execution verified
           </span>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-4">
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setActiveTab('overview')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-              activeTab === 'overview'
-                ? 'bg-navy text-white shadow-sm'
-                : 'text-gray-600 hover:text-navy hover:bg-gray-100'
-            }`}
-          >
-            Score Accuracy Table
-          </button>
-          <button
-            onClick={() => setActiveTab('short')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-              activeTab === 'short'
-                ? 'bg-navy text-white shadow-sm'
-                : 'text-gray-600 hover:text-navy hover:bg-gray-100'
-            }`}
-          >
-            Accuracy Calculation Snippet
-          </button>
-          <button
-            onClick={() => setActiveTab('full')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-              activeTab === 'full'
-                ? 'bg-navy text-white shadow-sm'
-                : 'text-gray-600 hover:text-navy hover:bg-gray-100'
-            }`}
-          >
-            Full Python Script
-          </button>
-          <button
-            onClick={() => setActiveTab('output')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-              activeTab === 'output'
-                ? 'bg-navy text-white shadow-sm'
-                : 'text-gray-600 hover:text-navy hover:bg-gray-100'
-            }`}
-          >
-            Console Output
-          </button>
+      <div className="flex items-center justify-between border-b-2 border-[#0D0D0D] pb-0 mb-4">
+        <div className="flex items-center gap-1">
+          {(['overview', 'short', 'full', 'output'] as const).map((tab) => {
+            const labels = {
+              overview: 'Score Accuracy Table',
+              short: 'Accuracy Calculation Snippet',
+              full: 'Full Python Script',
+              output: 'Console Output',
+            };
+            return (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`text-[10px] font-mono uppercase tracking-widest px-3 py-1.5 border-t-2 border-l-2 border-r-2 transition-colors ${
+                  activeTab === tab
+                    ? 'bg-[#2563EB] text-[#FFFFFF] border-[#0D0D0D] font-black'
+                    : 'text-[#4B5563] border-transparent hover:text-[#0D0D0D] hover:bg-[#EEEDE8]'
+                }`}
+              >
+                {labels[tab]}
+              </button>
+            );
+          })}
         </div>
 
         {(activeTab === 'short' || activeTab === 'full') && (
           <button
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-navy transition-colors bg-gray-50 px-2 py-1 rounded border border-gray-200"
+            className="inline-flex items-center gap-1 bg-[#EEEDE8] border border-[#0D0D0D] text-[#0D0D0D] hover:bg-[#FFFFFF] text-[10px] font-mono px-2 py-1 transition-colors"
           >
-            {copied ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+            {copied ? <Check size={12} className="text-[#15803D]" /> : <Copy size={12} />}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
         )}
@@ -361,68 +335,68 @@ function ScoreReproductionSection() {
       {/* Tab 1: Overview Table */}
       {activeTab === 'overview' && (
         <div className="space-y-4">
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto border-2 border-[#0D0D0D]">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-200 bg-gray-50/70">
-                  <th className="py-2.5 px-3 text-left text-xs font-semibold text-gray-600 uppercase">Scale</th>
-                  <th className="py-2.5 px-3 text-left text-xs font-semibold text-gray-600 uppercase">Geomorphic Focus</th>
-                  <th className="py-2.5 px-3 text-right text-xs font-semibold text-gray-600 uppercase">Mars Distance</th>
-                  <th className="py-2.5 px-3 text-right text-xs font-semibold text-gray-600 uppercase">Ref CSV Score</th>
-                  <th className="py-2.5 px-3 text-right text-xs font-semibold text-gray-600 uppercase">Scored DEM Score</th>
-                  <th className="py-2.5 px-3 text-right text-xs font-semibold text-gray-600 uppercase">Max Diff (Parity)</th>
-                  <th className="py-2.5 px-center text-center text-xs font-semibold text-gray-600 uppercase">Parity Status</th>
+                <tr className="bg-[#EEEDE8] border-b-2 border-[#0D0D0D]">
+                  <th className="py-2.5 px-3 text-left text-[9px] uppercase font-mono tracking-widest text-[#0D0D0D] font-bold">Scale</th>
+                  <th className="py-2.5 px-3 text-left text-[9px] uppercase font-mono tracking-widest text-[#0D0D0D] font-bold">Geomorphic Focus</th>
+                  <th className="py-2.5 px-3 text-right text-[9px] uppercase font-mono tracking-widest text-[#0D0D0D] font-bold">Mars Distance</th>
+                  <th className="py-2.5 px-3 text-right text-[9px] uppercase font-mono tracking-widest text-[#0D0D0D] font-bold">Ref CSV Score</th>
+                  <th className="py-2.5 px-3 text-right text-[9px] uppercase font-mono tracking-widest text-[#0D0D0D] font-bold">Scored DEM Score</th>
+                  <th className="py-2.5 px-3 text-right text-[9px] uppercase font-mono tracking-widest text-[#0D0D0D] font-bold">Max Diff (Parity)</th>
+                  <th className="py-2.5 px-3 text-center text-[9px] uppercase font-mono tracking-widest text-[#0D0D0D] font-bold">Parity Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 font-mono text-xs">
+              <tbody className="divide-y divide-[#EEEDE8] font-mono text-xs">
                 <tr>
-                  <td className="py-2.5 px-3 font-bold text-navy">σ = 1</td>
-                  <td className="py-2.5 px-3 font-sans text-gray-700">Micro-relief &amp; fine texture</td>
-                  <td className="py-2.5 px-3 text-right text-gray-600">{scores[1].distance.toFixed(6)}</td>
-                  <td className="py-2.5 px-3 text-right font-bold text-navy">{scores[1].pct.toFixed(2)}% ({scores[1].expected.toFixed(6)})</td>
-                  <td className="py-2.5 px-3 text-right text-gray-800">{scores[1].actual.toFixed(6)}</td>
-                  <td className="py-2.5 px-3 text-right text-emerald-700">{scores[1].diff}</td>
+                  <td className="py-2.5 px-3 font-black text-[#0D0D0D]">σ = 1</td>
+                  <td className="py-2.5 px-3 font-sans text-[#4B5563]">Micro-relief &amp; fine texture</td>
+                  <td className="py-2.5 px-3 text-right text-[#4B5563]">{scores[1].distance.toFixed(6)}</td>
+                  <td className="py-2.5 px-3 text-right font-black text-[#0D0D0D]">{scores[1].pct.toFixed(2)}% ({scores[1].expected.toFixed(6)})</td>
+                  <td className="py-2.5 px-3 text-right text-[#0D0D0D]">{scores[1].actual.toFixed(6)}</td>
+                  <td className="py-2.5 px-3 text-right text-[#15803D] font-bold">{scores[1].diff}</td>
                   <td className="py-2.5 px-3 text-center">
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">
+                    <span className="bg-[#DCFCE7] text-[#15803D] border border-[#0D0D0D] text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5">
                       100.0% PASS
                     </span>
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-bold text-navy">σ = 2</td>
-                  <td className="py-2.5 px-3 font-sans text-gray-700">Intermediate mesoscale slope</td>
-                  <td className="py-2.5 px-3 text-right text-gray-600">{scores[2].distance.toFixed(6)}</td>
-                  <td className="py-2.5 px-3 text-right font-bold text-navy">{scores[2].pct.toFixed(2)}% ({scores[2].expected.toFixed(6)})</td>
-                  <td className="py-2.5 px-3 text-right text-gray-800">{scores[2].actual.toFixed(6)}</td>
-                  <td className="py-2.5 px-3 text-right text-emerald-700">{scores[2].diff}</td>
+                  <td className="py-2.5 px-3 font-black text-[#0D0D0D]">σ = 2</td>
+                  <td className="py-2.5 px-3 font-sans text-[#4B5563]">Intermediate mesoscale slope</td>
+                  <td className="py-2.5 px-3 text-right text-[#4B5563]">{scores[2].distance.toFixed(6)}</td>
+                  <td className="py-2.5 px-3 text-right font-black text-[#0D0D0D]">{scores[2].pct.toFixed(2)}% ({scores[2].expected.toFixed(6)})</td>
+                  <td className="py-2.5 px-3 text-right text-[#0D0D0D]">{scores[2].actual.toFixed(6)}</td>
+                  <td className="py-2.5 px-3 text-right text-[#15803D] font-bold">{scores[2].diff}</td>
                   <td className="py-2.5 px-3 text-center">
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">
+                    <span className="bg-[#DCFCE7] text-[#15803D] border border-[#0D0D0D] text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5">
                       100.0% PASS
                     </span>
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-bold text-navy">σ = 4</td>
-                  <td className="py-2.5 px-3 font-sans text-gray-700">Broad regional landforms</td>
-                  <td className="py-2.5 px-3 text-right text-gray-600">{scores[4].distance.toFixed(6)}</td>
-                  <td className="py-2.5 px-3 text-right font-bold text-navy">{scores[4].pct.toFixed(2)}% ({scores[4].expected.toFixed(6)})</td>
-                  <td className="py-2.5 px-3 text-right text-gray-800">{scores[4].actual.toFixed(6)}</td>
-                  <td className="py-2.5 px-3 text-right text-emerald-700">{scores[4].diff}</td>
+                  <td className="py-2.5 px-3 font-black text-[#0D0D0D]">σ = 4</td>
+                  <td className="py-2.5 px-3 font-sans text-[#4B5563]">Broad regional landforms</td>
+                  <td className="py-2.5 px-3 text-right text-[#4B5563]">{scores[4].distance.toFixed(6)}</td>
+                  <td className="py-2.5 px-3 text-right font-black text-[#0D0D0D]">{scores[4].pct.toFixed(2)}% ({scores[4].expected.toFixed(6)})</td>
+                  <td className="py-2.5 px-3 text-right text-[#0D0D0D]">{scores[4].actual.toFixed(6)}</td>
+                  <td className="py-2.5 px-3 text-right text-[#15803D] font-bold">{scores[4].diff}</td>
                   <td className="py-2.5 px-3 text-center">
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">
+                    <span className="bg-[#DCFCE7] text-[#15803D] border border-[#0D0D0D] text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5">
                       100.0% PASS
                     </span>
                   </td>
                 </tr>
-                <tr className="bg-blue-50/40 font-bold border-t-2 border-blue-200">
-                  <td className="py-2.5 px-3 text-navy">TOTAL</td>
-                  <td className="py-2.5 px-3 font-sans text-gray-800">Mean aggregate across scales</td>
-                  <td className="py-2.5 px-3 text-right text-gray-600">0.404944</td>
-                  <td className="py-2.5 px-3 text-right text-navy">{totalScorePct.toFixed(2)}% ({totalScore.toFixed(6)})</td>
-                  <td className="py-2.5 px-3 text-right text-navy">{totalScore.toFixed(6)}</td>
-                  <td className="py-2.5 px-3 text-right text-emerald-700">&lt; 4.26e-07</td>
+                <tr className="bg-[#EFF6FF] font-bold border-t-2 border-[#0D0D0D]">
+                  <td className="py-2.5 px-3 text-[#0D0D0D]">TOTAL</td>
+                  <td className="py-2.5 px-3 font-sans text-[#0D0D0D]">Mean aggregate across scales</td>
+                  <td className="py-2.5 px-3 text-right text-[#4B5563]">0.404944</td>
+                  <td className="py-2.5 px-3 text-right text-[#0D0D0D]">{totalScorePct.toFixed(2)}% ({totalScore.toFixed(6)})</td>
+                  <td className="py-2.5 px-3 text-right text-[#0D0D0D]">{totalScore.toFixed(6)}</td>
+                  <td className="py-2.5 px-3 text-right text-[#15803D] font-bold">&lt; 4.26e-07</td>
                   <td className="py-2.5 px-3 text-center">
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-semibold">
+                    <span className="bg-[#2563EB] text-[#FFFFFF] border border-[#0D0D0D] text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5">
                       ✓ VERIFIED
                     </span>
                   </td>
@@ -431,8 +405,8 @@ function ScoreReproductionSection() {
             </table>
           </div>
 
-          <p className="text-xs text-gray-500 leading-relaxed">
-            The verification snippet evaluates parity by reading raw raster windows from <code className="text-navy">earth_arctic_463m.tif</code>, applying Gaussian filters at σ=1, 2, 4, standardizing with the model's scaler, and querying the nearest Mars patches against the 3,624 reference corpus.
+          <p className="text-xs text-[#4B5563] leading-relaxed">
+            The verification snippet evaluates parity by reading raw raster windows from <code className="text-[#0D0D0D] font-bold">earth_arctic_463m.tif</code>, applying Gaussian filters at σ=1, 2, 4, standardizing with the model's scaler, and querying the nearest Mars patches against the 3,624 reference corpus.
           </p>
         </div>
       )}
@@ -440,26 +414,26 @@ function ScoreReproductionSection() {
       {/* Tab 2: Short Snippet */}
       {activeTab === 'short' && (
         <div className="space-y-3">
-          <div className="bg-gray-900 rounded-lg p-4 font-mono text-xs text-emerald-400 overflow-x-auto leading-relaxed border border-gray-800">
+          <div className="bg-[#EEEDE8] border-2 border-[#0D0D0D] p-4 font-mono text-xs text-[#0D0D0D] overflow-x-auto leading-relaxed">
             <pre>{SNIPPET_SHORT}</pre>
           </div>
-          <div className="p-3 bg-cream/70 rounded-lg border border-cream text-xs text-navy flex items-center justify-between">
+          <div className="p-3 bg-[#EFF6FF] border-2 border-[#0D0D0D] text-xs text-[#0D0D0D] flex items-center justify-between">
             <span>Formula: <code className="font-bold font-mono">total_score = sum(scores.values()) / len(scores)</code></span>
-            <span className="font-mono font-bold text-navy">Output: 51.60% (0.516004)</span>
+            <span className="font-mono font-bold text-[#2563EB]">Output: 51.60% (0.516004)</span>
           </div>
         </div>
       )}
 
       {/* Tab 3: Full Python Script */}
       {activeTab === 'full' && (
-        <div className="bg-gray-900 rounded-lg p-4 font-mono text-xs text-gray-200 overflow-x-auto max-h-96 leading-relaxed border border-gray-800">
+        <div className="bg-[#EEEDE8] border-2 border-[#0D0D0D] p-4 font-mono text-xs text-[#0D0D0D] overflow-x-auto max-h-96 leading-relaxed">
           <pre>{PYTHON_SNIPPET_FULL}</pre>
         </div>
       )}
 
       {/* Tab 4: Console Output */}
       {activeTab === 'output' && (
-        <div className="bg-gray-900 rounded-lg p-4 font-mono text-xs text-emerald-400 overflow-x-auto leading-relaxed border border-gray-800 space-y-1">
+        <div className="bg-[#0D0D0D] border-2 border-[#0D0D0D] p-4 font-mono text-xs text-[#4ADE80] overflow-x-auto leading-relaxed space-y-1">
           <div className="text-gray-400"># Running check_score_reproduction.py...</div>
           <div className="text-white font-bold pt-1">CANDIDATE: 75.06742 -110.93239</div>
           <div>New scorer coordinate error: 0.0 m</div>
@@ -478,35 +452,35 @@ function ScoreReproductionSection() {
           <div>Original CSV score: 0.371689</div>
           <div>New DEM score: 0.371689</div>
           <div className="text-emerald-300">Difference: 0.000000</div>
-          <div className="text-cream font-bold pt-3">Total Terrain Score: 0.516004</div>
-          <div className="text-cream font-bold text-sm">Total Terrain Score: 51.60%</div>
+          <div className="text-amber-300 font-bold pt-3">Total Terrain Score: 0.516004</div>
+          <div className="text-amber-300 font-bold text-sm">Total Terrain Score: 51.60%</div>
           <div className="text-emerald-300 font-bold pt-2">✓ REPRODUCTION CHECK FINISHED</div>
         </div>
       )}
-    </Card>
+    </div>
   );
 }
 
 function BaselineChart() {
   return (
-    <Card className="p-6 mb-8">
+    <div className="p-6 mb-8 bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
       <SectionHeading
         title="Leave-One-Region-Out Mars Baseline"
         subtitle="Feature-space distances when each of the 6 sampled Mars regions is compared against all others"
       />
       <ResponsiveContainer width="100%" height={280}>
         <BarChart data={baselineData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-          <XAxis dataKey="region" tick={{ fontSize: 12 }} />
-          <YAxis tick={{ fontSize: 12 }} domain={[0.2, 0.36]} tickFormatter={(v) => v.toFixed(2)} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+          <XAxis dataKey="region" tick={{ fontSize: 11, fill: '#0D0D0D' }} />
+          <YAxis tick={{ fontSize: 11, fill: '#0D0D0D' }} domain={[0.2, 0.36]} tickFormatter={(v) => v.toFixed(2)} />
           <Tooltip formatter={(value: any) => (typeof value === 'number' ? value.toFixed(3) : value)} />
           <Legend />
-          <Bar dataKey="σ=1" fill={MARS_RED} radius={[2, 2, 0, 0]} />
-          <Bar dataKey="σ=2" fill={`${MARS_RED}BB`} radius={[2, 2, 0, 0]} />
-          <Bar dataKey="σ=4" fill={`${MARS_RED}77`} radius={[2, 2, 0, 0]} />
+          <Bar dataKey="σ=1" fill="#2563EB" radius={[0, 0, 0, 0]} />
+          <Bar dataKey="σ=2" fill="#1D4ED8" radius={[0, 0, 0, 0]} />
+          <Bar dataKey="σ=4" fill="#0D0D0D" radius={[0, 0, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
-    </Card>
+    </div>
   );
 }
 
@@ -519,14 +493,14 @@ function ScoreHistogram({
 }) {
   return (
     <div>
-      <p className="text-sm font-medium text-gray-600 mb-2 text-center">{label}</p>
+      <p className="text-xs font-bold text-[#0D0D0D] mb-2 text-center uppercase tracking-widest">{label}</p>
       <ResponsiveContainer width="100%" height={180}>
         <BarChart data={data} margin={{ top: 4, right: 8, left: -16, bottom: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-          <XAxis dataKey="bin" tick={{ fontSize: 10 }} />
-          <YAxis tick={{ fontSize: 10 }} allowDecimals={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+          <XAxis dataKey="bin" tick={{ fontSize: 9, fill: '#0D0D0D' }} />
+          <YAxis tick={{ fontSize: 9, fill: '#0D0D0D' }} allowDecimals={false} />
           <Tooltip />
-          <Bar dataKey="count" fill={EARTH_BLUE} radius={[2, 2, 0, 0]} />
+          <Bar dataKey="count" fill="#2563EB" radius={[0, 0, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -564,7 +538,6 @@ function HistogramsSection() {
       };
     }
 
-    // Default distribution if query is pending
     return {
       hist1: fallbackBins.map((bin, i) => ({ bin, count: [2, 4, 7, 11, 18, 22, 19, 10, 5, 2][i] })),
       hist2: fallbackBins.map((bin, i) => ({ bin, count: [1, 3, 6, 10, 16, 21, 22, 13, 6, 2][i] })),
@@ -573,7 +546,7 @@ function HistogramsSection() {
   }, [results]);
 
   return (
-    <Card className="p-6 mb-8">
+    <div className="p-6 mb-8 bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
       <SectionHeading
         title="Per-Scale Score Distribution"
         subtitle={`Similarity percentile frequency across candidate patches (${results?.length || 50} candidate patches evaluated)`}
@@ -583,7 +556,7 @@ function HistogramsSection() {
         <ScoreHistogram data={hist2} label="σ=2 (Intermediate / Slope)" />
         <ScoreHistogram data={hist4} label="σ=4 (Broad / Regional)" />
       </div>
-    </Card>
+    </div>
   );
 }
 
@@ -592,31 +565,31 @@ function ActiveModelFeatures() {
   const activeModel = models?.find((m) => m.status === 'active') || models?.[0];
 
   return (
-    <Card className="p-6 mb-8">
+    <div className="p-6 mb-8 bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
       <SectionHeading
         title="Model Pipeline Specification"
         subtitle="Runtime inspection of the loaded KNN pipeline and dynamic feature definition"
       />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-xs">
-        <div className="p-3 bg-gray-50 rounded-lg border border-gray-100">
-          <span className="text-gray-400 block uppercase font-mono text-[10px]">Active Model ID</span>
-          <span className="font-mono font-bold text-navy text-sm">{activeModel?.model_id || 'earth_mars_terrain_knn'}</span>
-          <span className="text-gray-500 block mt-1">{activeModel?.name} ({activeModel?.version || 'v1.0.0'})</span>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-xs font-mono">
+        <div className="p-3 bg-[#EEEDE8] border-2 border-[#0D0D0D]">
+          <span className="text-[#4B5563] block uppercase text-[9px] tracking-widest font-bold">Active Model ID</span>
+          <span className="font-bold text-[#0D0D0D] text-sm">{activeModel?.model_id || 'earth_mars_terrain_knn'}</span>
+          <span className="text-[#4B5563] block mt-1">{activeModel?.name} ({activeModel?.version || 'v1.0.0'})</span>
         </div>
-        <div className="p-3 bg-gray-50 rounded-lg border border-gray-100">
-          <span className="text-gray-400 block uppercase font-mono text-[10px]">Gaussian Scales &amp; Neighbors</span>
-          <span className="font-mono font-bold text-navy text-sm">σ = 1, 2, 4 | K = 5</span>
-          <span className="text-gray-500 block mt-1">3,624 Mars reference patches per scale</span>
+        <div className="p-3 bg-[#EEEDE8] border-2 border-[#0D0D0D]">
+          <span className="text-[#4B5563] block uppercase text-[9px] tracking-widest font-bold">Gaussian Scales &amp; Neighbors</span>
+          <span className="font-bold text-[#0D0D0D] text-sm">σ = 1, 2, 4 | K = 5</span>
+          <span className="text-[#4B5563] block mt-1">3,624 Mars reference patches per scale</span>
         </div>
-        <div className="p-3 bg-gray-50 rounded-lg border border-gray-100">
-          <span className="text-gray-400 block uppercase font-mono text-[10px]">Feature Count</span>
-          <span className="font-mono font-bold text-navy text-sm">{activeModel?.features?.length || 10} Morphometric Features</span>
-          <span className="text-gray-500 block mt-1">7 Topographic + 3 GLCM Texture</span>
+        <div className="p-3 bg-[#EEEDE8] border-2 border-[#0D0D0D]">
+          <span className="text-[#4B5563] block uppercase text-[9px] tracking-widest font-bold">Feature Count</span>
+          <span className="font-bold text-[#0D0D0D] text-sm">{activeModel?.features?.length || 10} Morphometric Features</span>
+          <span className="text-[#4B5563] block mt-1">7 Topographic + 3 GLCM Texture</span>
         </div>
       </div>
 
       <div>
-        <span className="text-xs font-semibold text-gray-700 block mb-2">Registered Features (exact model order):</span>
+        <span className="text-[10px] font-bold text-[#0D0D0D] uppercase tracking-widest font-mono block mb-2">Registered Features (exact model order):</span>
         <div className="flex flex-wrap gap-2">
           {(activeModel?.features || [
             'relief', 'elev_std', 'roughness', 'slope_p50', 'slope_p90',
@@ -624,59 +597,59 @@ function ActiveModelFeatures() {
           ]).map((feat, idx) => (
             <span
               key={feat}
-              className="px-2.5 py-1 bg-blue-50 border border-blue-200 text-navy font-mono text-xs rounded-md"
+              className="bg-[#EFF6FF] border border-[#0D0D0D] text-[#0D0D0D] font-mono text-[10px] px-2.5 py-1 uppercase font-bold"
             >
-              <span className="text-blue-400 mr-1.5">{idx + 1}.</span>
+              <span className="text-[#2563EB] mr-1.5">{idx + 1}.</span>
               {feat}
             </span>
           ))}
         </div>
       </div>
-    </Card>
+    </div>
   );
 }
 
 function ParityTable() {
   return (
-    <Card className="p-6 mb-8">
+    <div className="p-6 mb-8 bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
       <SectionHeading title="Regression / Parity Test Verification" subtitle="Automated consistency checks verified against ground-truth and original research outputs" />
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto border-2 border-[#0D0D0D]">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-gray-200">
+            <tr className="bg-[#EEEDE8] border-b-2 border-[#0D0D0D]">
               {['Test ID', 'Description', 'Scale', 'Status', 'Verified'].map((h) => (
-                <th key={h} className="text-left py-2 px-3 font-semibold text-gray-600 text-xs uppercase tracking-wide">
+                <th key={h} className="text-left py-2.5 px-3 text-[#0D0D0D] text-[9px] uppercase font-mono tracking-widest font-bold">
                   {h}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-[#EEEDE8]">
             {parityTests.map((row, idx) => (
-              <tr key={row.id} className={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                <td className="py-2 px-3 font-mono text-xs text-navy font-semibold">{row.id}</td>
-                <td className="py-2 px-3 text-gray-700">{row.description}</td>
-                <td className="py-2 px-3 text-gray-500 font-mono text-xs">{row.scale}</td>
-                <td className="py-2 px-3">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+              <tr key={row.id} className={idx % 2 === 0 ? 'bg-[#FFFFFF]' : 'bg-[#FAF9F6]'}>
+                <td className="py-2.5 px-3 font-mono text-xs text-[#2563EB] font-black">{row.id}</td>
+                <td className="py-2.5 px-3 text-[#0D0D0D] font-mono text-xs">{row.description}</td>
+                <td className="py-2.5 px-3 text-[#4B5563] font-mono text-xs">{row.scale}</td>
+                <td className="py-2.5 px-3">
+                  <span className="bg-[#DCFCE7] text-[#15803D] border border-[#0D0D0D] text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5">
                     ✓ {row.status}
                   </span>
                 </td>
-                <td className="py-2 px-3 text-gray-500 font-mono text-xs">{row.lastRun}</td>
+                <td className="py-2.5 px-3 text-[#4B5563] font-mono text-xs">{row.lastRun}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-    </Card>
+    </div>
   );
 }
 
 function WhatThisDoesNotMeasure() {
   return (
-    <Card className="p-6 mb-8" style={{ backgroundColor: CREAM }}>
+    <div className="p-6 mb-8 bg-[#EEEDE8] border-2 border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]">
       <SectionHeading title="What This Does Not Measure" />
-      <ul className="space-y-2 text-sm">
+      <ul className="space-y-2.5 text-sm">
         {[
           { icon: '❌', text: 'NOT classification accuracy — this system retrieves and ranks geomorphic analogs in an abstract feature space, it does not classify.' },
           { icon: '❌', text: 'ROC-AUC and F1 not applicable — there are no binary positive/negative ground-truth labels for planet-wide terrain analogs.' },
@@ -687,11 +660,11 @@ function WhatThisDoesNotMeasure() {
         ].map(({ icon, text }) => (
           <li key={text} className="flex items-start gap-2">
             <span className="mt-0.5 shrink-0">{icon}</span>
-            <span className={icon === '✅' ? 'text-green-900 font-medium' : 'text-red-900'}>{text}</span>
+            <span className={icon === '✅' ? 'text-[#15803D] font-bold font-mono text-xs' : 'text-[#B91C1C] font-mono text-xs'}>{text}</span>
           </li>
         ))}
       </ul>
-    </Card>
+    </div>
   );
 }
 
@@ -699,8 +672,8 @@ function WhatThisDoesNotMeasure() {
 
 export function ModelPerformancePage() {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-5xl mx-auto px-6 py-10">
+    <div className="min-h-screen bg-[#F4F3EE]">
+      <div className="max-w-5xl mx-auto px-6 py-10 font-mono">
         <PageHeader
           eyebrow="SYSTEM EVALUATION"
           title="Model Performance"

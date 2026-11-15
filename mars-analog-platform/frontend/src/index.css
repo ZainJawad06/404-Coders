@@ -1,28 +1,90 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0C324A;
-  --color-mars-red: #C11720;
-  --color-earth-blue: #679CBC;
-  --color-cream: #FEF1D5;
+  --color-nb-black: #0D0D0D;
+  --color-nb-dark: #FFFFFF;
+  --color-nb-surface: #F0EEE9;
+  --color-nb-blue: #2563EB;
+  --color-nb-blue-dim: #1D4ED8;
+  --color-nb-blue-muted: #EFF6FF;
+  --color-nb-off-white: #0D0D0D;
+  --color-nb-muted: #4B5563;
+  --color-nb-border: #0D0D0D;
+  --color-nb-border-strong: #0D0D0D;
+  /* Legacy aliases */
+  --color-navy: #0D0D0D;
+  --color-mars-red: #2563EB;
+  --color-earth-blue: #2563EB;
+  --color-cream: #F0EEE9;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
 :root {
-  --navy: #0C324A;
-  --red: #C11720;
-  --blue: #679CBC;
-  --cream: #FEF1D5;
+  --navy: #0D0D0D;
+  --red: #2563EB;
+  --blue: #2563EB;
+  --cream: #F0EEE9;
+  --nb-black: #0D0D0D;
+  --nb-bg: #F4F3EE;
+  --nb-card: #FFFFFF;
+  --nb-surface: #EEEDE8;
+  --nb-blue: #2563EB;
+  --nb-blue-dim: #1D4ED8;
+  --nb-text: #0D0D0D;
+  --nb-muted: #4B5563;
+  --nb-border: #0D0D0D;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: #f9fafb;
+  background-color: #F4F3EE;
   font-family: 'Inter', system-ui, sans-serif;
-  color: #111827;
+  color: #0D0D0D;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #EEEDE8;
+}
+::-webkit-scrollbar-thumb {
+  background: #0D0D0D;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
 }
 
 .font-data {
   font-family: 'JetBrains Mono', monospace;
 }
 
+/* Neobrutalist card shadow utilities */
+.nb-shadow {
+  box-shadow: 3px 3px 0 #0D0D0D;
+}
+.nb-shadow-lg {
+  box-shadow: 4px 4px 0 #0D0D0D;
+}
+.nb-shadow-blue {
+  box-shadow: 3px 3px 0 #2563EB;
+}
+.nb-shadow-sm {
+  box-shadow: 2px 2px 0 #0D0D0D;
+}

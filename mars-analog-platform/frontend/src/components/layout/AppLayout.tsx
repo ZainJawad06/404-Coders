@@ -22,13 +22,13 @@ interface NavItem {
 }
 
 const workspaceNav: NavItem[] = [
-  { label: 'Analyze', to: '/analyze', icon: <Search size={16} /> },
-  { label: 'Results', to: '/results', icon: <BarChart2 size={16} />, badge: '3' },
-  { label: 'Map Explorer', to: '/map', icon: <Map size={16} /> },
-  { label: 'Model Performance', to: '/performance', icon: <Activity size={16} /> },
-  { label: 'Methodology & Glossary', to: '/methodology', icon: <BookOpen size={16} /> },
-  { label: 'Datasets', to: '/datasets', icon: <Database size={16} /> },
-  { label: 'Model Catalogue', to: '/models', icon: <Cpu size={16} /> },
+  { label: 'Analyze', to: '/analyze', icon: <Search size={15} /> },
+  { label: 'Results', to: '/results', icon: <BarChart2 size={15} />, badge: '3' },
+  { label: 'Map Explorer', to: '/map', icon: <Map size={15} /> },
+  { label: 'Model Performance', to: '/performance', icon: <Activity size={15} /> },
+  { label: 'Methodology & Glossary', to: '/methodology', icon: <BookOpen size={15} /> },
+  { label: 'Datasets', to: '/datasets', icon: <Database size={15} /> },
+  { label: 'Model Catalogue', to: '/models', icon: <Cpu size={15} /> },
 ]
 
 function SidebarNavItem({ item }: { item: NavItem }) {
@@ -36,17 +36,17 @@ function SidebarNavItem({ item }: { item: NavItem }) {
     <NavLink
       to={item.to}
       className={({ isActive }) =>
-        `flex items-center gap-3 px-4 py-2 text-sm rounded-sm transition-colors relative group
+        `flex items-center gap-3 px-3 py-2.5 text-xs font-mono font-bold uppercase tracking-wider transition-all relative
         ${isActive
-          ? 'bg-white/10 text-white border-l-2 border-mars-red pl-[14px]'
-          : 'text-white/70 hover:bg-white/10 hover:text-white border-l-2 border-transparent pl-[14px]'
+          ? 'bg-[#2563EB] text-[#FFFFFF] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]'
+          : 'text-[#4B5563] hover:bg-[#EEEDE8] hover:text-[#0D0D0D] border-2 border-transparent'
         }`
       }
     >
       <span className="flex-shrink-0">{item.icon}</span>
       <span className="flex-1 truncate">{item.label}</span>
       {item.badge && (
-        <span className="ml-auto bg-mars-red text-white text-xs font-semibold rounded-full px-1.5 py-0.5 min-w-[20px] text-center">
+        <span className="ml-auto bg-[#0D0D0D] text-[#FFFFFF] text-[10px] font-bold px-1.5 py-0.2 min-w-[18px] text-center font-mono">
           {item.badge}
         </span>
       )}
@@ -56,37 +56,33 @@ function SidebarNavItem({ item }: { item: NavItem }) {
 
 function Sidebar({ onClose }: { onClose?: () => void }) {
   return (
-    <div className="flex flex-col h-full bg-navy text-white">
+    <div className="flex flex-col h-full bg-[#FFFFFF] text-[#0D0D0D] border-r-2 border-[#0D0D0D]">
       {/* Logo */}
-      <div className="px-4 py-5 border-b border-white/10">
+      <div className="px-4 py-5 border-b-2 border-[#0D0D0D] bg-[#EEEDE8]">
         <div className="flex items-center gap-3">
-          {/* Mars terrain SVG icon */}
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="16" cy="16" r="15" fill="#C11720" stroke="#679CBC" strokeWidth="1.5" />
-            <path d="M4 20 Q8 14 12 18 Q16 22 20 15 Q24 8 28 12" stroke="#FEF1D5" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-            <path d="M6 24 Q10 20 14 22 Q18 24 22 19 Q26 14 28 18" stroke="#679CBC" strokeWidth="1" fill="none" strokeLinecap="round" />
-            <circle cx="10" cy="12" r="2" fill="#FEF1D5" opacity="0.4" />
-            <circle cx="22" cy="22" r="1.5" fill="#FEF1D5" opacity="0.3" />
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="30" height="30" fill="#2563EB" stroke="#0D0D0D" strokeWidth="2"/>
+            <path d="M4 20 Q8 14 12 18 Q16 22 20 15 Q24 8 28 12" stroke="#FFFFFF" strokeWidth="2" fill="none" strokeLinecap="square"/>
+            <path d="M6 24 Q10 20 14 22 Q18 24 22 19 Q26 14 28 18" stroke="#0D0D0D" strokeWidth="1.5" fill="none" strokeLinecap="square"/>
           </svg>
           <div>
-            <div className="text-white font-bold text-sm leading-tight tracking-wide">MARS ANALOG</div>
-            <div className="text-white/70 text-xs leading-tight">INTELLIGENCE</div>
+            <div className="text-[#0D0D0D] font-black text-sm leading-tight tracking-widest uppercase">MARS ANALOG</div>
+            <div className="text-[#2563EB] text-[10px] leading-tight tracking-widest uppercase font-mono font-bold">INTELLIGENCE</div>
           </div>
           {onClose && (
-            <button onClick={onClose} className="ml-auto text-white/60 hover:text-white lg:hidden">
+            <button onClick={onClose} className="ml-auto text-[#0D0D0D] hover:text-[#2563EB] lg:hidden">
               <X size={18} />
             </button>
           )}
         </div>
-        <div className="mt-2 text-cream/60 text-[9px] uppercase tracking-widest font-mono">
+        <div className="mt-3 text-[#0D0D0D] text-[9px] uppercase tracking-widest font-mono font-bold border-t-2 border-[#0D0D0D] pt-2">
           Terrain Analog Retrieval
         </div>
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto py-4 space-y-1 px-2">
-        {/* WORKSPACE */}
-        <div className="px-2 mb-1 text-[9px] font-semibold uppercase tracking-widest text-white/40">
+      <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-1">
+        <div className="px-2 mb-2 mt-1 text-[9px] font-bold uppercase tracking-widest text-[#9CA3AF] font-mono">
           Workspace
         </div>
         {workspaceNav.map((item) => (
@@ -95,24 +91,24 @@ function Sidebar({ onClose }: { onClose?: () => void }) {
       </nav>
 
       {/* Bottom */}
-      <div className="border-t border-white/10">
-        <div className="px-4 py-2 flex items-center gap-3">
+      <div className="border-t-2 border-[#0D0D0D] bg-[#EEEDE8]">
+        <div className="px-4 py-2.5 flex items-center gap-3">
           <a
             href="#"
-            className="flex items-center gap-2 text-white/60 hover:text-white text-xs transition-colors"
+            className="flex items-center gap-2 text-[#4B5563] hover:text-[#0D0D0D] text-xs font-mono font-bold uppercase transition-colors"
           >
-            <ExternalLink size={14} />
-            Documentation
+            <ExternalLink size={13} />
+            Docs
           </a>
-          <button className="ml-auto text-white/60 hover:text-white transition-colors">
-            <Settings size={16} />
+          <button className="ml-auto text-[#4B5563] hover:text-[#2563EB] transition-colors">
+            <Settings size={15} />
           </button>
         </div>
         {/* Model footer strip */}
-        <div className="bg-cream px-4 py-2">
-          <div className="text-navy/60 text-[9px] uppercase tracking-widest font-mono mb-0.5">Model</div>
-          <div className="text-navy font-mono text-[11px] font-medium leading-tight">earth_mars_terrain_knn</div>
-          <div className="text-navy/60 font-mono text-[10px]">v1.0.0</div>
+        <div className="bg-[#FFFFFF] px-4 py-2.5 border-t-2 border-[#0D0D0D]">
+          <div className="text-[#9CA3AF] text-[9px] uppercase tracking-widest font-mono font-bold mb-0.5">Active Model</div>
+          <div className="text-[#0D0D0D] font-mono text-[11px] font-bold leading-tight">earth_mars_terrain_knn</div>
+          <div className="text-[#2563EB] font-mono text-[10px] font-bold mt-0.5">v1.0.0</div>
         </div>
       </div>
     </div>
@@ -142,10 +138,7 @@ function useBreadcrumbs() {
   let path = ''
   for (const seg of segments) {
     path += '/' + seg
-    crumbs.push({
-      label: labels[seg] ?? seg,
-      href: path,
-    })
+    crumbs.push({ label: labels[seg] ?? seg, href: path })
   }
   return crumbs
 }
@@ -153,23 +146,23 @@ function useBreadcrumbs() {
 function TopBar({ onMenuClick }: { onMenuClick: () => void }) {
   const crumbs = useBreadcrumbs()
   return (
-    <header className="fixed top-0 left-0 right-0 lg:left-64 h-16 bg-white border-b border-gray-200 flex items-center px-6 gap-4 z-10">
+    <header className="fixed top-0 left-0 right-0 lg:left-64 h-14 bg-[#FFFFFF] border-b-2 border-[#0D0D0D] flex items-center px-5 gap-4 z-10">
       <button
         onClick={onMenuClick}
-        className="lg:hidden text-gray-500 hover:text-gray-900 transition-colors"
+        className="lg:hidden text-[#0D0D0D] hover:text-[#2563EB] transition-colors"
       >
-        <Menu size={20} />
+        <Menu size={18} />
       </button>
 
       {/* Breadcrumbs */}
-      <nav className="flex items-center gap-1 text-sm flex-1 min-w-0">
+      <nav className="flex items-center gap-1 text-xs flex-1 min-w-0 font-mono">
         {crumbs.map((crumb, i) => (
           <span key={crumb.href} className="flex items-center gap-1">
-            {i > 0 && <span className="text-gray-400">/</span>}
+            {i > 0 && <span className="text-[#9CA3AF]">/</span>}
             {i === crumbs.length - 1 ? (
-              <span className="text-gray-900 font-medium truncate">{crumb.label}</span>
+              <span className="text-[#0D0D0D] font-black uppercase tracking-wide truncate">{crumb.label}</span>
             ) : (
-              <NavLink to={crumb.href} className="text-gray-500 hover:text-gray-900 transition-colors">
+              <NavLink to={crumb.href} className="text-[#4B5563] hover:text-[#2563EB] transition-colors uppercase tracking-wide">
                 {crumb.label}
               </NavLink>
             )}
@@ -179,11 +172,11 @@ function TopBar({ onMenuClick }: { onMenuClick: () => void }) {
 
       {/* Right side */}
       <div className="flex items-center gap-4 flex-shrink-0">
-        <div className="flex items-center gap-2 text-sm text-gray-600">
-          <span className="w-2 h-2 bg-green-500 rounded-full inline-block" />
-          <span className="hidden sm:inline">System operational</span>
+        <div className="flex items-center gap-2 text-xs text-[#0D0D0D] font-mono font-bold">
+          <span className="w-2 h-2 bg-[#16A34A] border border-[#0D0D0D] inline-block" />
+          <span className="hidden sm:inline uppercase tracking-wider text-[11px]">Sys. Operational</span>
         </div>
-        <div className="w-8 h-8 rounded-full bg-navy flex items-center justify-center text-white text-xs font-semibold">
+        <div className="w-7 h-7 bg-[#2563EB] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] flex items-center justify-center text-[#FFFFFF] text-[10px] font-black tracking-widest">
           MA
         </div>
       </div>
@@ -195,7 +188,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#F4F3EE]">
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 z-20">
         <Sidebar />
@@ -205,7 +198,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       {sidebarOpen && (
         <>
           <div
-            className="fixed inset-0 bg-black/50 z-30 lg:hidden"
+            className="fixed inset-0 bg-[#0D0D0D]/60 z-30 lg:hidden"
             onClick={() => setSidebarOpen(false)}
           />
           <aside className="fixed inset-y-0 left-0 w-64 z-40 lg:hidden flex flex-col">
@@ -217,9 +210,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <TopBar onMenuClick={() => setSidebarOpen(true)} />
 
       {/* Main content */}
-      <main className="lg:ml-64 mt-16 p-8 min-h-screen">
+      <main className="lg:ml-64 mt-14 p-6 min-h-screen bg-[#F4F3EE]">
         {children}
       </main>
     </div>
   )
 }
+
+export default AppLayout
