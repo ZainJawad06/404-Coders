@@ -1,0 +1,10 @@
+﻿{
+    "status":  "operational",
+    "version":  "1.0.0",
+    "model":  "earth_mars_terrain_knn",
+    "model_version":  "v1.0.0",
+    "model_loaded":  true,
+    "precomputed_data":  true,
+    "earth_regions":  2,
+    "mars_regions":  6
+}

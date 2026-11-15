@@ -1,0 +1,65 @@
+﻿{
+    "value":  [
+                  {
+                      "model_id":  "earth_mars_terrain_knn",
+                      "name":  "KNN Terrain Analog Retrieval",
+                      "version":  "v1.0.0",
+                      "status":  "active",
+                      "description":  "K-Nearest Neighbours analog retrieval using 10 topographic and GLCM texture features across 3 Gaussian smoothing scales (Ï=1, 2, 4) with leave-one-region-out Mars baseline normalization.",
+                      "features":  [
+                                       "relief",
+                                       "elev_std",
+                                       "roughness",
+                                       "slope_p50",
+                                       "slope_p90",
+                                       "slope_p99",
+                                       "curvature_std",
+                                       "glcm_contrast",
+                                       "glcm_homogeneity",
+                                       "glcm_energy"
+                                   ],
+                      "created_at":  "2024-11-01T00:00:00Z"
+                  },
+                  {
+                      "model_id":  "crater_morphology_cnn",
+                      "name":  "CNN Impact Crater Morphology",
+                      "version":  "v0.2.0-alpha",
+                      "status":  "planned",
+                      "description":  "Convolutional feature extractor trained on MOLA \u0026 HRSC impact crater morphologies for morphological structural comparison.",
+                      "features":  [
+                                       "crater_depth",
+                                       "rim_height",
+                                       "ejecta_extent",
+                                       "floor_flatness",
+                                       "cavity_volume",
+                                       "rim_circularity",
+                                       "wall_slope_mean",
+                                       "wall_slope_max",
+                                       "floor_roughness",
+                                       "aspect_ratio"
+                                   ],
+                      "created_at":  "2024-12-01T00:00:00Z"
+                  },
+                  {
+                      "model_id":  "thermal_inertia_mapper",
+                      "name":  "Multi-Band Thermal Inertia Regolith Mapper",
+                      "version":  "v0.1.0-alpha",
+                      "status":  "planned",
+                      "description":  "Regolith grain-size and thermal inertia analog alignment using THEMIS infrared day/night brightness temperature differentials.",
+                      "features":  [
+                                       "day_temp",
+                                       "night_temp",
+                                       "thermal_inertia",
+                                       "albedo",
+                                       "diurnal_range",
+                                       "regolith_depth",
+                                       "rock_fraction",
+                                       "dust_cover_index",
+                                       "bolometric_emissivity",
+                                       "roughness_rms"
+                                   ],
+                      "created_at":  "2025-01-15T00:00:00Z"
+                  }
+              ],
+    "Count":  3
+}

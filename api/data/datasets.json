@@ -1,0 +1,35 @@
+﻿{
+    "value":  [
+                  {
+                      "dataset_id":  "ds_earth_aster_arctic",
+                      "planet":  "Earth",
+                      "instrument":  "ASTER GDEM v3",
+                      "resolution_m":  463.0,
+                      "crs":  "EPSG:4326",
+                      "coverage":  "Canadian High Arctic (74.5Â°N â 77.0Â°N, 113.5Â°W â 108.5Â°W)",
+                      "version":  "v3.0 (463m resampled)",
+                      "licence":  "NASA / METI â Public scientific use"
+                  },
+                  {
+                      "dataset_id":  "ds_earth_aster_lut",
+                      "planet":  "Earth",
+                      "instrument":  "ASTER GDEM v3",
+                      "resolution_m":  463.0,
+                      "crs":  "EPSG:4326",
+                      "coverage":  "Dasht-e Lut, Iran (29.5Â°N â 32.5Â°N, 57.0Â°E â 59.0Â°E)",
+                      "version":  "v3.0 (463m resampled)",
+                      "licence":  "NASA / METI â Public scientific use"
+                  },
+                  {
+                      "dataset_id":  "ds_mars_mola_regions",
+                      "planet":  "Mars",
+                      "instrument":  "MOLA (Mars Global Surveyor)",
+                      "resolution_m":  463.1,
+                      "crs":  "EPSG:4326 (IAU2000:49900)",
+                      "coverage":  "6 Sampled Mars study regions: Utopia Basin, Utopia Rim, Vastitas Borealis A \u0026 B, Arcadia Plains, Arcadia Scarp (55Â°N â 86Â°N)",
+                      "version":  "MEGDR v2 (128 ppd)",
+                      "licence":  "NASA PDS â Public domain"
+                  }
+              ],
+    "Count":  3
+}

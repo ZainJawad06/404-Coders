@@ -1,0 +1,10 @@
+{
+  "name": "mars-analog-platform-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix mars-analog-platform/frontend run dev",
+    "build": "npm --prefix mars-analog-platform/frontend run build",
+    "preview": "npm --prefix mars-analog-platform/frontend run preview"
+  }
+}

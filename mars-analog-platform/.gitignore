@@ -1,7 +1,9 @@
 ﻿# Raw source data - never commit
 raw_upload/
-data/
+/data/
 uploads/
+!api/data/
+!**/api/data/
 *.joblib
 *.pkl
 *.tif

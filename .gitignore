@@ -1,7 +1,10 @@
 ﻿# Raw source data - never commit
 raw_upload/
-data/
+/data/
+/mars-analog-platform/data/
 uploads/
+!api/data/
+!**/api/data/
 *.joblib
 *.pkl
 *.tif
@@ -37,6 +40,9 @@ frontend/dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Vercel
+.vercel/
 
 # Logs
 *.log
